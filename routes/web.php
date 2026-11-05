@@ -17,6 +17,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
         Route::get('/', DashboardController::class)->name('dashboard');
+        Route::view('media', 'admin.media')->name('media');
 
         Route::prefix('api')->name('api.')->group(function () {
             Route::get('media', [MediaApiController::class, 'index'])->name('media.index');

@@ -1,5 +1,6 @@
 <?php
 
+use App\Admin\AdminResources;
 use App\Models\Project;
 use App\Models\SkillGroup;
 use App\Models\SocialLink;
@@ -65,4 +66,30 @@ it('deletes via JSON for the sortable list and 404s unknown resources', function
     expect(Project::count())->toBe(0);
 
     $this->get('/admin/unknown')->assertNotFound();
+});
+
+it('creates, lists and renders forms for every resource', function (string $key, array $payload) {
+    $definition = AdminResources::find($key);
+
+    $this->post("/admin/{$key}", $payload)->assertRedirect("/admin/{$key}")->assertSessionHasNoErrors();
+
+    $record = $definition::model()::query()->firstOrFail();
+
+    $this->get("/admin/{$key}")->assertOk();
+    $this->get("/admin/{$key}/create")->assertOk();
+    $this->get("/admin/{$key}/{$record->getKey()}/edit")->assertOk();
+})->with([
+    'projects' => ['projects', ['title' => 'P', 'category' => 'c', 'description' => 'd']],
+    'services' => ['services', ['title' => 'S', 'body' => 'b']],
+    'timeline' => ['timeline', ['title' => 'T', 'detail' => 'd']],
+    'skill-groups' => ['skill-groups', ['title' => 'Dev', 'items' => ['PHP']]],
+    'creative-items' => ['creative-items', ['title' => 'C', 'key' => 'graphic', 'discipline' => 'Design', 'shape' => 'tall']],
+    'travel-photos' => ['travel-photos', ['theme' => 'Alps', 'key' => 'alps', 'aspect' => 'landscape']],
+    'nav-links' => ['nav-links', ['label' => 'Travel', 'href' => '/travel', 'is_visible' => '1']],
+    'social-links' => ['social-links', ['label' => 'GitHub']],
+    'travel-categories' => ['travel-categories', ['name' => 'Road Trips']],
+]);
+
+it('covers every registered resource in the dataset', function () {
+    expect(AdminResources::keys())->toHaveCount(9);
 });

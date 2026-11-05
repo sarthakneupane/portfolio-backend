@@ -39,6 +39,14 @@ it('never upscales small images', function () {
         ->and($media->variants['thumb']['width'])->toBe(300);
 });
 
+it('derives the extension from content, never the client filename', function () {
+    $media = app(MediaStore::class)->store(UploadedFile::fake()->image('payload.php', 100, 100));
+
+    expect($media->extension)->toBeIn(['jpg', 'jpeg'])
+        ->and($media->path)->toEndWith('.'.$media->extension)
+        ->and($media->path)->not->toEndWith('.php');
+});
+
 it('re-encodes JPEG originals so embedded metadata is dropped', function () {
     $upload = UploadedFile::fake()->image('photo.jpg', 800, 600);
     $original = file_get_contents($upload->getRealPath());
@@ -49,7 +57,7 @@ it('re-encodes JPEG originals so embedded metadata is dropped', function () {
 });
 
 it('stores PDFs without variants', function () {
-    $media = app(MediaStore::class)->store(UploadedFile::fake()->create('cv.pdf', 120, 'application/pdf'));
+    $media = app(MediaStore::class)->store(UploadedFile::fake()->createWithContent('cv.pdf', '%PDF-1.4 %%EOF'));
 
     expect($media->variants)->toBeNull()->and($media->isImage())->toBeFalse();
 });

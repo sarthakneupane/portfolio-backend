@@ -8,6 +8,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Intervention\Image\ImageManager;
+use Symfony\Component\Mime\MimeTypes;
 
 class MediaStore
 {
@@ -22,8 +23,16 @@ class MediaStore
     {
         $disk = (string) config('portfolio.media.disk');
         $uuid = (string) Str::uuid();
-        $extension = strtolower($file->getClientOriginalExtension() ?: ($file->guessExtension() ?? 'bin'));
-        $mime = $file->getMimeType() ?: 'application/octet-stream';
+        // Sniff the real content: neither the client filename nor the reported type is trusted.
+        $mimeTypes = new MimeTypes;
+        $mime = $mimeTypes->guessMimeType($file->getRealPath()) ?: 'application/octet-stream';
+        $allowed = array_values(array_intersect($mimeTypes->getExtensions($mime), config('portfolio.media.extensions')));
+
+        if ($allowed === []) {
+            throw new \UnexpectedValueException('Unsupported file type; the content does not match an allowed extension.');
+        }
+
+        $extension = $allowed[0];
         $path = 'media/'.now()->format('Y/m')."/{$uuid}.{$extension}";
         $binary = (string) file_get_contents($file->getRealPath());
         $width = $height = null;

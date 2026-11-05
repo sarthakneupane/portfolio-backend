@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ResourceController;
+use App\Http\Controllers\Admin\SiteSettingsController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/admin');
@@ -45,6 +46,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
                     Route::delete('{article}', 'destroy')->name('destroy')->defaults('type', $articleType->value);
                 });
         }
+
+        Route::get('settings', [SiteSettingsController::class, 'edit'])->name('settings.edit');
+        Route::put('settings', [SiteSettingsController::class, 'update'])->name('settings.update');
 
         $resourceKeys = AdminResources::keys();
 

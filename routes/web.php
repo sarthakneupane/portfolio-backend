@@ -1,8 +1,10 @@
 <?php
 
 use App\Admin\AdminResources;
+use App\Enums\ArticleType;
 use App\Http\Controllers\Admin\Api\MediaController as MediaApiController;
 use App\Http\Controllers\Admin\Api\ReorderController;
+use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ResourceController;
@@ -29,6 +31,20 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('media/{media}/usages', [MediaApiController::class, 'usages'])->name('media.usages');
             Route::post('reorder', ReorderController::class)->name('reorder');
         });
+
+        foreach (ArticleType::cases() as $articleType) {
+            $segment = $articleType->segment();
+
+            Route::controller(ArticleController::class)->prefix($segment)->name("{$segment}.")
+                ->group(function () use ($articleType) {
+                    Route::get('/', 'index')->name('index')->defaults('type', $articleType->value);
+                    Route::get('create', 'create')->name('create')->defaults('type', $articleType->value);
+                    Route::post('/', 'store')->name('store')->defaults('type', $articleType->value);
+                    Route::get('{article}/edit', 'edit')->name('edit')->defaults('type', $articleType->value);
+                    Route::put('{article}', 'update')->name('update')->defaults('type', $articleType->value);
+                    Route::delete('{article}', 'destroy')->name('destroy')->defaults('type', $articleType->value);
+                });
+        }
 
         $resourceKeys = AdminResources::keys();
 

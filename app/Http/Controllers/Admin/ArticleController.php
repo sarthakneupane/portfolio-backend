@@ -87,7 +87,7 @@ class ArticleController extends Controller
             $article->blocks = $request->blocks();
 
             if ($article->status === ArticleStatus::Published && $article->published_at === null) {
-                $article->published_at = now();
+                $article->published_at = $article->getOriginal('published_at') ?? now();
             }
 
             $article->save();

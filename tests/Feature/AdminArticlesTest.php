@@ -145,3 +145,14 @@ it('keeps the publication date when re-saving a published story', function () {
 
     expect($story->fresh()->published_at->format('Y-m-d H:i'))->toBe('2026-01-01 00:00');
 });
+
+it('keeps the existing publication date when re-saved with a blank date', function () {
+    $story = Article::create([
+        'type' => ArticleType::Travel, 'slug' => 's', 'title' => 'Story', 'excerpt' => 'e', 'category' => 'Trekking',
+        'destination' => 'Nepal', 'status' => ArticleStatus::Published, 'published_at' => '2026-01-01 00:00:00', 'blocks' => [],
+    ]);
+
+    $this->put("/admin/travel/{$story->id}", storyPayload(['slug' => 's', 'status' => 'published', 'published_at' => '']))->assertRedirect();
+
+    expect($story->fresh()->published_at->format('Y-m-d H:i'))->toBe('2026-01-01 00:00');
+});

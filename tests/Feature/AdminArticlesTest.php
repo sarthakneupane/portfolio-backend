@@ -83,3 +83,65 @@ it('edits a story and keeps media previews for image blocks', function () {
         ->assertRedirect('/admin/travel');
     expect($story->fresh()->status)->toBe(ArticleStatus::Hidden);
 });
+
+it('survives re-rendering the form after non-array blocks JSON', function () {
+    $this->from('/admin/travel/create')->post('/admin/travel', storyPayload(['blocks' => '5']))
+        ->assertRedirect('/admin/travel/create')
+        ->assertSessionHasErrors('blocks');
+
+    $this->get('/admin/travel/create')->assertOk();
+});
+
+it('isolates article types on update and destroy', function () {
+    $story = Article::create([
+        'type' => ArticleType::Travel, 'slug' => 's', 'title' => 'Story', 'excerpt' => 'e', 'category' => 'Trekking',
+        'destination' => 'Nepal', 'status' => ArticleStatus::Draft, 'blocks' => [],
+    ]);
+
+    $this->put("/admin/notes/{$story->id}", storyPayload(['title' => 'Changed', 'topic' => 'Eng', 'destination' => null]))->assertNotFound();
+    $this->delete("/admin/notes/{$story->id}")->assertNotFound();
+
+    expect($story->fresh()->title)->toBe('Story');
+});
+
+it('deletes via json and via plain request', function () {
+    $make = fn (string $slug) => Article::create([
+        'type' => ArticleType::Travel, 'slug' => $slug, 'title' => $slug, 'excerpt' => 'e', 'category' => 'Trekking',
+        'destination' => 'Nepal', 'status' => ArticleStatus::Draft, 'blocks' => [],
+    ]);
+
+    $first = $make('a');
+    $this->deleteJson("/admin/travel/{$first->id}")->assertNoContent();
+    expect(Article::find($first->id))->toBeNull();
+
+    $second = $make('b');
+    $this->delete("/admin/travel/{$second->id}")->assertRedirect('/admin/travel');
+    expect(Article::find($second->id))->toBeNull();
+});
+
+it('syncs categories on update and clears them when none submitted', function () {
+    $one = TravelCategory::create(['name' => 'Trekking', 'slug' => 'trekking']);
+    $two = TravelCategory::create(['name' => 'Cities', 'slug' => 'cities']);
+    $story = Article::create([
+        'type' => ArticleType::Travel, 'slug' => 's', 'title' => 'Story', 'excerpt' => 'e', 'category' => 'Trekking',
+        'destination' => 'Nepal', 'status' => ArticleStatus::Draft, 'blocks' => [],
+    ]);
+    $story->travelCategories()->sync([$one->id]);
+
+    $this->put("/admin/travel/{$story->id}", storyPayload(['slug' => 's', 'travel_category_ids' => [$two->id]]))->assertRedirect();
+    expect($story->fresh()->travelCategories->pluck('id')->all())->toBe([$two->id]);
+
+    $this->put("/admin/travel/{$story->id}", storyPayload(['slug' => 's']))->assertRedirect();
+    expect($story->fresh()->travelCategories)->toHaveCount(0);
+});
+
+it('keeps the publication date when re-saving a published story', function () {
+    $story = Article::create([
+        'type' => ArticleType::Travel, 'slug' => 's', 'title' => 'Story', 'excerpt' => 'e', 'category' => 'Trekking',
+        'destination' => 'Nepal', 'status' => ArticleStatus::Published, 'published_at' => '2026-01-01 00:00:00', 'blocks' => [],
+    ]);
+
+    $this->put("/admin/travel/{$story->id}", storyPayload(['slug' => 's', 'status' => 'published', 'published_at' => '2026-01-01T00:00']))->assertRedirect();
+
+    expect($story->fresh()->published_at->format('Y-m-d H:i'))->toBe('2026-01-01 00:00');
+});

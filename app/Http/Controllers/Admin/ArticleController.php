@@ -101,7 +101,8 @@ class ArticleController extends Controller
     private function form(ArticleType $type, Article $article): View
     {
         $oldBlocks = old('blocks');
-        $blocks = $oldBlocks !== null ? (json_decode($oldBlocks, true) ?: []) : ($article->blocks ?? []);
+        $decodedBlocks = $oldBlocks !== null ? json_decode((string) $oldBlocks, true) : null;
+        $blocks = $oldBlocks !== null ? (is_array($decodedBlocks) ? $decodedBlocks : []) : ($article->blocks ?? []);
         $mediaIds = [...ArticleBlocks::mediaIds($blocks), (int) old('cover_media_id', $article->cover_media_id)];
         $media = Media::query()->whereIn('id', array_filter($mediaIds))->get()->keyBy('id');
         $errors = collect(session('errors')?->getBag('default')->getMessages() ?? [])

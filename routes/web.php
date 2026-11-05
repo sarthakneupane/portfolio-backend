@@ -1,9 +1,11 @@
 <?php
 
+use App\Admin\AdminResources;
 use App\Http\Controllers\Admin\Api\MediaController as MediaApiController;
 use App\Http\Controllers\Admin\Api\ReorderController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ResourceController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/admin');
@@ -27,5 +29,17 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('media/{media}/usages', [MediaApiController::class, 'usages'])->name('media.usages');
             Route::post('reorder', ReorderController::class)->name('reorder');
         });
+
+        $resourceKeys = AdminResources::keys();
+
+        Route::controller(ResourceController::class)->prefix('{resource}')->name('resources.')
+            ->group(function () use ($resourceKeys) {
+                Route::get('/', 'index')->name('index')->whereIn('resource', $resourceKeys);
+                Route::get('create', 'create')->name('create')->whereIn('resource', $resourceKeys);
+                Route::post('/', 'store')->name('store')->whereIn('resource', $resourceKeys);
+                Route::get('{id}/edit', 'edit')->name('edit')->whereIn('resource', $resourceKeys)->whereNumber('id');
+                Route::put('{id}', 'update')->name('update')->whereIn('resource', $resourceKeys)->whereNumber('id');
+                Route::delete('{id}', 'destroy')->name('destroy')->whereIn('resource', $resourceKeys)->whereNumber('id');
+            });
     });
 });

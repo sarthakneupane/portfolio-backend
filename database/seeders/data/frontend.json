@@ -1,0 +1,867 @@
+{
+  "site": {
+    "name": "Sarthak Neupane",
+    "shortName": "SN.",
+    "title": "Sarthak Neupane — Developer, Designer, Creator, Traveler",
+    "description": "Personal portfolio, creative studio and travel journal of Sarthak Neupane, an IT student, full-stack developer, designer and visual editor based in Biratnagar, Nepal.",
+    "url": "https://sarthakneupane.example",
+    "email": "hello@example.com",
+    "location": "Biratnagar, Nepal",
+    "cvPath": "/cv/sarthak-neupane-cv.pdf",
+    "portrait": {
+      "src": "/images/portrait.png",
+      "alt": "Portrait of Sarthak Neupane",
+      "label": "Replace: public/images/portrait.png (cut-out PNG)"
+    },
+    "portrait2": {
+      "src": "/images/portrait2.jpg",
+      "alt": "Portrait of Sarthak Neupane",
+      "label": "Replace: public/images/portrait.png (cut-out PNG)"
+    },
+    "socials": [
+      {
+        "label": "GitHub",
+        "url": null
+      },
+      {
+        "label": "LinkedIn",
+        "url": null
+      },
+      {
+        "label": "Instagram",
+        "url": null
+      },
+      {
+        "label": "YouTube",
+        "url": null
+      }
+    ]
+  },
+  "navLinks": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Work",
+      "href": "/work"
+    },
+    {
+      "label": "Travel",
+      "href": "/travel"
+    },
+    {
+      "label": "Notes",
+      "href": "/notes"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "marqueeItems": [
+    "NEXT.JS",
+    "REACT",
+    "TYPESCRIPT",
+    "NESTJS",
+    "LARAVEL",
+    "POSTGRESQL",
+    "MYSQL",
+    "UI/UX",
+    "VIDEO EDITING",
+    "GRAPHIC DESIGN",
+    "TRAVEL"
+  ],
+  "collabAreas": [
+    "Freelance development",
+    "Web applications",
+    "UI/UX and graphic design",
+    "Video editing",
+    "Creative collaborations",
+    "Travel and storytelling projects"
+  ],
+  "projects": [
+    {
+      "slug": "sathipro",
+      "index": "01",
+      "title": "SathiPro",
+      "category": "FULL-STACK SERVICE PLATFORM",
+      "description": "A service platform designed to connect customers with service providers.",
+      "highlights": [
+        "Service discovery",
+        "Customer accounts and saved addresses",
+        "Service variants",
+        "CMS-driven content and media management",
+        "Administration and service workflows"
+      ],
+      "tech": [
+        "NestJS",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "image": {
+        "src": "/images/projects/sathipro.jpg",
+        "alt": "SathiPro service platform interface",
+        "label": "Replace: public/images/projects/sathipro.jpg"
+      }
+    },
+    {
+      "slug": "ez-bus",
+      "index": "02",
+      "title": "EZ-Bus",
+      "category": "TRANSPORTATION & BOOKING",
+      "description": "A bus booking and management platform built around routes, schedules, vehicles, seat selection, fares, and bookings.",
+      "highlights": [
+        "Route management",
+        "Seat selection",
+        "Schedules and fares",
+        "Booking interfaces",
+        "Management dashboards"
+      ],
+      "tech": [
+        "Laravel",
+        "PHP",
+        "MySQL",
+        "Bootstrap"
+      ],
+      "image": {
+        "src": "/images/projects/ez-bus.jpg",
+        "alt": "EZ-Bus booking platform interface",
+        "label": "Replace: public/images/projects/ez-bus.jpg"
+      }
+    },
+    {
+      "slug": "pubg-championship",
+      "index": "03",
+      "title": "PUBG Mobile Biratnagar Championship",
+      "category": "GAMING & EVENT PLATFORM",
+      "description": "A website built for a PUBG Mobile tournament involving college participants from Biratnagar.",
+      "highlights": [
+        "Event information",
+        "Participant experience",
+        "Tournament branding",
+        "Digital presentation"
+      ],
+      "tech": [
+        "Web",
+        "Event branding"
+      ],
+      "image": {
+        "src": "/images/projects/pubg-championship.jpg",
+        "alt": "PUBG Mobile Biratnagar Championship website",
+        "label": "Replace: public/images/projects/pubg-championship.jpg"
+      }
+    },
+    {
+      "slug": "creative-media",
+      "index": "04",
+      "title": "Creative Media",
+      "category": "VIDEO · DESIGN · STORYTELLING",
+      "description": "Selected video editing, graphic design, educational promotions, event content, and social media projects, including work associated with Himalaya Darshan College.",
+      "highlights": [
+        "Video editing",
+        "Graphic design",
+        "Educational promotions",
+        "Event and social content"
+      ],
+      "tech": [
+        "DaVinci Resolve",
+        "Canva"
+      ],
+      "image": {
+        "src": "/images/projects/creative-media.jpg",
+        "alt": "Creative media work by Sarthak Neupane",
+        "label": "Replace: public/images/projects/creative-media.jpg"
+      }
+    }
+  ],
+  "creativeItems": [
+    {
+      "id": "graphic",
+      "title": "Graphic Design",
+      "discipline": "Print & digital",
+      "shape": "tall",
+      "image": {
+        "src": "/images/creative/graphic.jpg",
+        "alt": "Graphic Design — creative work by Sarthak Neupane",
+        "label": "Replace: public/images/creative/graphic.jpg"
+      }
+    },
+    {
+      "id": "promo",
+      "title": "Promotional Videos",
+      "discipline": "Video",
+      "shape": "wide",
+      "image": {
+        "src": "/images/creative/promo.jpg",
+        "alt": "Promotional Videos — creative work by Sarthak Neupane",
+        "label": "Replace: public/images/creative/promo.jpg"
+      }
+    },
+    {
+      "id": "social",
+      "title": "Social Media Creatives",
+      "discipline": "Social",
+      "shape": "square",
+      "image": {
+        "src": "/images/creative/social.jpg",
+        "alt": "Social Media Creatives — creative work by Sarthak Neupane",
+        "label": "Replace: public/images/creative/social.jpg"
+      }
+    },
+    {
+      "id": "uiux",
+      "title": "UI/UX Concepts",
+      "discipline": "Interface",
+      "shape": "wide",
+      "image": {
+        "src": "/images/creative/uiux.jpg",
+        "alt": "UI/UX Concepts — creative work by Sarthak Neupane",
+        "label": "Replace: public/images/creative/uiux.jpg"
+      }
+    },
+    {
+      "id": "event",
+      "title": "Event Branding",
+      "discipline": "Branding",
+      "shape": "tall",
+      "image": {
+        "src": "/images/creative/event.jpg",
+        "alt": "Event Branding — creative work by Sarthak Neupane",
+        "label": "Replace: public/images/creative/event.jpg"
+      }
+    },
+    {
+      "id": "edu",
+      "title": "Educational Campaigns",
+      "discipline": "Campaign",
+      "shape": "square",
+      "image": {
+        "src": "/images/creative/edu.jpg",
+        "alt": "Educational Campaigns — creative work by Sarthak Neupane",
+        "label": "Replace: public/images/creative/edu.jpg"
+      }
+    },
+    {
+      "id": "edit",
+      "title": "Video Editing",
+      "discipline": "Post-production",
+      "shape": "wide",
+      "image": {
+        "src": "/images/creative/edit.jpg",
+        "alt": "Video Editing — creative work by Sarthak Neupane",
+        "label": "Replace: public/images/creative/edit.jpg"
+      }
+    }
+  ],
+  "skillGroups": [
+    {
+      "title": "Development",
+      "items": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "NestJS",
+        "Node.js",
+        "Laravel",
+        "PHP",
+        "REST APIs",
+        "PostgreSQL",
+        "MySQL",
+        "Redis",
+        "Git"
+      ]
+    },
+    {
+      "title": "Creative",
+      "items": [
+        "DaVinci Resolve",
+        "Canva",
+        "UI/UX",
+        "Graphic Design",
+        "Video Editing",
+        "Visual Storytelling"
+      ]
+    },
+    {
+      "title": "Current interests",
+      "items": [
+        "Product Engineering",
+        "Backend Architecture",
+        "Cloud Storage",
+        "Performance",
+        "System Design",
+        "Creative Technology",
+        "Travel Photography"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "index": "01",
+      "title": "Development",
+      "body": "Full-stack web applications, REST APIs, backend systems, databases, and digital platforms.",
+      "tech": "React · Next.js · NestJS · TypeScript · Laravel · PHP · PostgreSQL · MySQL",
+      "cta": "EXPLORE PROJECTS ↗",
+      "href": "/work"
+    },
+    {
+      "index": "02",
+      "title": "Design & Visual Media",
+      "body": "UI/UX concepts, graphic design, social media creatives, promotional videos, and visual storytelling.",
+      "tech": "DaVinci Resolve · Canva",
+      "cta": "EXPLORE CREATIVE WORK ↗",
+      "href": "/work#creative"
+    },
+    {
+      "index": "03",
+      "title": "Travel & Storytelling",
+      "body": "Travel blogs, trekking journals, destination guides, photography, personal experiences, and stories from the road.",
+      "tech": "Field notes · Photography",
+      "cta": "EXPLORE TRAVEL JOURNAL ↗",
+      "href": "/travel"
+    }
+  ],
+  "education": "IT STUDENT — HIMALAYA DARSHAN COLLEGE, BIRATNAGAR",
+  "timeline": [
+    {
+      "title": "Video editing & graphic design",
+      "detail": "Roughly two years of creative project work associated with Himalaya Darshan College: promotional videos, educational content, event creatives and social media design."
+    },
+    {
+      "title": "Event & gaming web",
+      "detail": "Built the website for the PUBG Mobile Biratnagar Championship, a tournament for college participants."
+    },
+    {
+      "title": "EZ-Bus",
+      "detail": "A Laravel bus booking and management platform covering routes, schedules, seat selection and bookings."
+    },
+    {
+      "title": "SathiPro",
+      "detail": "A full-stack service platform on NestJS, Next.js, PostgreSQL and Redis connecting customers with service providers."
+    }
+  ],
+  "travelStories": [
+    {
+      "slug": "langtang-valley-into-the-mountains",
+      "title": "Langtang Valley: Into the Mountains",
+      "subtitle": "A journey into the mountains of Nepal",
+      "destination": "Langtang Valley, Nepal",
+      "excerpt": "From Biratnagar toward Kathmandu, by bus to Syabrubesi, then on foot up the valley to Kyanjin Gompa and Kyanjin Ri.",
+      "category": "Trekking",
+      "categories": [
+        "Trekking",
+        "Nepal",
+        "Personal Journals"
+      ],
+      "readingTime": "Draft",
+      "cover": {
+        "src": "/images/travel/langtang-cover.jpg",
+        "alt": "Mountain landscape in Langtang Valley, Nepal",
+        "label": "Replace: public/images/travel/langtang-cover.jpg"
+      },
+      "featured": true,
+      "draft": true,
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "overview",
+          "text": "Overview"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write your introduction to the Langtang Valley trek here — why you went, what you expected.]"
+        },
+        {
+          "type": "heading",
+          "id": "route",
+          "text": "The route"
+        },
+        {
+          "type": "route",
+          "title": "Route outline",
+          "stages": [
+            {
+              "label": "Biratnagar → Kathmandu",
+              "detail": "[Add how you travelled, and what the road was like.]"
+            },
+            {
+              "label": "Kathmandu → Syabrubesi",
+              "detail": "[Add details of the bus journey.]"
+            },
+            {
+              "label": "Riverside trail",
+              "detail": "[Describe the riverside sections of the route.]"
+            },
+            {
+              "label": "Trek to Langtang Valley",
+              "detail": "[Add the stages you walked and where you stayed.]"
+            },
+            {
+              "label": "Kyanjin Gompa",
+              "detail": "[Write about visiting Kyanjin Gompa.]"
+            },
+            {
+              "label": "Kyanjin Ri",
+              "detail": "[Write about exploring Kyanjin Ri — only what you actually did.]"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/images/travel/langtang-trail.jpg",
+            "alt": "Trail along the river toward Langtang Valley",
+            "label": "Replace: public/images/travel/langtang-trail.jpg"
+          },
+          "caption": "[Caption: replace with a real photograph and caption.]"
+        },
+        {
+          "type": "heading",
+          "id": "diary",
+          "text": "Travel diary"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Day-by-day diary goes here. Add a heading per day and your own notes and photos.]"
+        },
+        {
+          "type": "tips",
+          "title": "Trip details & tips",
+          "items": [
+            "[Add dates once confirmed]",
+            "[Add costs only if you have the real figures]",
+            "[Add packing and permit notes you actually used]"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-long-road-from-biratnagar",
+      "title": "The Long Road from Biratnagar",
+      "destination": "Biratnagar to Kathmandu",
+      "excerpt": "Notes on the long road west — the buses, the stops, and the slow start to a journey.",
+      "category": "Road Trips",
+      "categories": [
+        "Road Trips",
+        "Nepal",
+        "Personal Journals"
+      ],
+      "readingTime": "Draft",
+      "cover": {
+        "src": "/images/travel/long-road.jpg",
+        "alt": "A highway in Nepal",
+        "label": "Replace: public/images/travel/long-road.jpg"
+      },
+      "draft": true,
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "overview",
+          "text": "Overview"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write the opening of \"The Long Road from Biratnagar\" here. This is placeholder text — replace it with your own words.]"
+        },
+        {
+          "type": "heading",
+          "id": "story",
+          "text": "The story"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write the main story here. Add paragraphs, photos with captions, and tips as blocks in data/travel.ts.]"
+        }
+      ]
+    },
+    {
+      "slug": "a-weekend-somewhere-new",
+      "title": "A Weekend Somewhere New",
+      "destination": "To be decided",
+      "excerpt": "A short escape, an unfamiliar place, and what two days can change.",
+      "category": "Personal Journals",
+      "categories": [
+        "Personal Journals",
+        "Road Trips"
+      ],
+      "readingTime": "Draft",
+      "cover": {
+        "src": "/images/travel/weekend-new.jpg",
+        "alt": "A new place discovered on a weekend trip",
+        "label": "Replace: public/images/travel/weekend-new.jpg"
+      },
+      "draft": true,
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "overview",
+          "text": "Overview"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write the opening of \"A Weekend Somewhere New\" here. This is placeholder text — replace it with your own words.]"
+        },
+        {
+          "type": "heading",
+          "id": "story",
+          "text": "The story"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write the main story here. Add paragraphs, photos with captions, and tips as blocks in data/travel.ts.]"
+        }
+      ]
+    },
+    {
+      "slug": "things-the-mountains-teach-you",
+      "title": "Things the Mountains Teach You",
+      "destination": "The Himalaya",
+      "excerpt": "Patience, pace and perspective — reflections from time on the trail.",
+      "category": "Personal Journals",
+      "categories": [
+        "Personal Journals",
+        "Trekking"
+      ],
+      "readingTime": "Draft",
+      "cover": {
+        "src": "/images/travel/mountains-teach.jpg",
+        "alt": "Mountain ridge at dawn",
+        "label": "Replace: public/images/travel/mountains-teach.jpg"
+      },
+      "draft": true,
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "overview",
+          "text": "Overview"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write the opening of \"Things the Mountains Teach You\" here. This is placeholder text — replace it with your own words.]"
+        },
+        {
+          "type": "heading",
+          "id": "story",
+          "text": "The story"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write the main story here. Add paragraphs, photos with captions, and tips as blocks in data/travel.ts.]"
+        }
+      ]
+    },
+    {
+      "slug": "a-guide-to-planning-a-trek-in-nepal",
+      "title": "A Guide to Planning a Trek in Nepal",
+      "destination": "Nepal",
+      "excerpt": "A practical planning guide: routes, permits, packing and what to think about first.",
+      "category": "Travel Guides",
+      "categories": [
+        "Travel Guides",
+        "Trekking",
+        "Nepal"
+      ],
+      "readingTime": "Draft",
+      "cover": {
+        "src": "/images/travel/trek-guide.jpg",
+        "alt": "Trekkers on a trail in Nepal",
+        "label": "Replace: public/images/travel/trek-guide.jpg"
+      },
+      "draft": true,
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "overview",
+          "text": "Overview"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write the opening of \"A Guide to Planning a Trek in Nepal\" here. This is placeholder text — replace it with your own words.]"
+        },
+        {
+          "type": "heading",
+          "id": "story",
+          "text": "The story"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write the main story here. Add paragraphs, photos with captions, and tips as blocks in data/travel.ts.]"
+        },
+        {
+          "type": "tips",
+          "title": "Planning checklist",
+          "items": [
+            "[Add your own checklist items]"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "notes-from-the-road",
+      "title": "Notes from the Road",
+      "destination": "Various",
+      "excerpt": "Small observations, half-formed thoughts and moments collected while travelling.",
+      "category": "Personal Journals",
+      "categories": [
+        "Personal Journals"
+      ],
+      "readingTime": "Draft",
+      "cover": {
+        "src": "/images/travel/notes-road.jpg",
+        "alt": "View from a moving vehicle on a mountain road",
+        "label": "Replace: public/images/travel/notes-road.jpg"
+      },
+      "draft": true,
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "overview",
+          "text": "Overview"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write the opening of \"Notes from the Road\" here. This is placeholder text — replace it with your own words.]"
+        },
+        {
+          "type": "heading",
+          "id": "story",
+          "text": "The story"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write the main story here. Add paragraphs, photos with captions, and tips as blocks in data/travel.ts.]"
+        }
+      ]
+    }
+  ],
+  "travelFilters": [
+    "All Stories",
+    "Trekking",
+    "Nepal",
+    "Road Trips",
+    "Travel Guides",
+    "Personal Journals"
+  ],
+  "travelPhotos": [
+    {
+      "id": "trekking-landscape",
+      "theme": "Trekking landscapes",
+      "aspect": "landscape",
+      "image": {
+        "src": "/images/travel/gallery/trekking-landscape.jpg",
+        "alt": "Trekking landscapes — travel photography placeholder",
+        "label": "Replace: public/images/travel/gallery/trekking-landscape.jpg"
+      }
+    },
+    {
+      "id": "mountain-view",
+      "theme": "Mountain views",
+      "aspect": "portrait",
+      "image": {
+        "src": "/images/travel/gallery/mountain-view.jpg",
+        "alt": "Mountain views — travel photography placeholder",
+        "label": "Replace: public/images/travel/gallery/mountain-view.jpg"
+      }
+    },
+    {
+      "id": "road",
+      "theme": "Roads",
+      "aspect": "landscape",
+      "image": {
+        "src": "/images/travel/gallery/road.jpg",
+        "alt": "Roads — travel photography placeholder",
+        "label": "Replace: public/images/travel/gallery/road.jpg"
+      }
+    },
+    {
+      "id": "local-places",
+      "theme": "Local places",
+      "aspect": "portrait",
+      "image": {
+        "src": "/images/travel/gallery/local-places.jpg",
+        "alt": "Local places — travel photography placeholder",
+        "label": "Replace: public/images/travel/gallery/local-places.jpg"
+      }
+    },
+    {
+      "id": "architecture",
+      "theme": "Architecture",
+      "aspect": "portrait",
+      "image": {
+        "src": "/images/travel/gallery/architecture.jpg",
+        "alt": "Architecture — travel photography placeholder",
+        "label": "Replace: public/images/travel/gallery/architecture.jpg"
+      }
+    },
+    {
+      "id": "moments",
+      "theme": "Moments",
+      "aspect": "landscape",
+      "image": {
+        "src": "/images/travel/gallery/moments.jpg",
+        "alt": "Moments — travel photography placeholder",
+        "label": "Replace: public/images/travel/gallery/moments.jpg"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "slug": "building-a-service-platform-from-scratch",
+      "title": "Building a service platform from scratch",
+      "topic": "Engineering",
+      "category": "Engineering",
+      "excerpt": "Draft topic: the decisions behind SathiPro.",
+      "readingTime": "Draft",
+      "draft": true,
+      "cover": {
+        "src": "/images/notes/building-a-service-platform-from-scratch.jpg",
+        "alt": "Building a service platform from scratch",
+        "label": "Replace: public/images/notes/building-a-service-platform-from-scratch.jpg"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "intro",
+          "text": "Introduction"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write \"Building a service platform from scratch\" here. Placeholder text — replace with your own writing.]"
+        }
+      ]
+    },
+    {
+      "slug": "what-i-learned-designing-booking-systems",
+      "title": "What I learned designing booking systems",
+      "topic": "Engineering",
+      "category": "Engineering",
+      "excerpt": "Draft topic: routes, seats and schedules in EZ-Bus.",
+      "readingTime": "Draft",
+      "draft": true,
+      "cover": {
+        "src": "/images/notes/what-i-learned-designing-booking-systems.jpg",
+        "alt": "What I learned designing booking systems",
+        "label": "Replace: public/images/notes/what-i-learned-designing-booking-systems.jpg"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "intro",
+          "text": "Introduction"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write \"What I learned designing booking systems\" here. Placeholder text — replace with your own writing.]"
+        }
+      ]
+    },
+    {
+      "slug": "from-video-editing-to-software-development",
+      "title": "From video editing to software development",
+      "topic": "Personal",
+      "category": "Process",
+      "excerpt": "Draft topic: moving from creative tools to code.",
+      "readingTime": "Draft",
+      "draft": true,
+      "cover": {
+        "src": "/images/notes/from-video-editing-to-software-development.jpg",
+        "alt": "From video editing to software development",
+        "label": "Replace: public/images/notes/from-video-editing-to-software-development.jpg"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "intro",
+          "text": "Introduction"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write \"From video editing to software development\" here. Placeholder text — replace with your own writing.]"
+        }
+      ]
+    },
+    {
+      "slug": "things-i-learned-building-backend-systems",
+      "title": "Things I learned building backend systems",
+      "topic": "Engineering",
+      "category": "Engineering",
+      "excerpt": "Draft topic: backend lessons so far.",
+      "readingTime": "Draft",
+      "draft": true,
+      "cover": {
+        "src": "/images/notes/things-i-learned-building-backend-systems.jpg",
+        "alt": "Things I learned building backend systems",
+        "label": "Replace: public/images/notes/things-i-learned-building-backend-systems.jpg"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "intro",
+          "text": "Introduction"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write \"Things I learned building backend systems\" here. Placeholder text — replace with your own writing.]"
+        }
+      ]
+    },
+    {
+      "slug": "finding-inspiration-while-traveling",
+      "title": "Finding inspiration while traveling",
+      "topic": "Travel",
+      "category": "Travel",
+      "excerpt": "Draft topic: stepping away from the screen.",
+      "readingTime": "Draft",
+      "draft": true,
+      "cover": {
+        "src": "/images/notes/finding-inspiration-while-traveling.jpg",
+        "alt": "Finding inspiration while traveling",
+        "label": "Replace: public/images/notes/finding-inspiration-while-traveling.jpg"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "intro",
+          "text": "Introduction"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write \"Finding inspiration while traveling\" here. Placeholder text — replace with your own writing.]"
+        }
+      ]
+    },
+    {
+      "slug": "lessons-from-trekking-in-nepal",
+      "title": "Lessons from trekking in Nepal",
+      "topic": "Travel",
+      "category": "Travel",
+      "excerpt": "Draft topic: what the trail teaches.",
+      "readingTime": "Draft",
+      "draft": true,
+      "cover": {
+        "src": "/images/notes/lessons-from-trekking-in-nepal.jpg",
+        "alt": "Lessons from trekking in Nepal",
+        "label": "Replace: public/images/notes/lessons-from-trekking-in-nepal.jpg"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "id": "intro",
+          "text": "Introduction"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Write \"Lessons from trekking in Nepal\" here. Placeholder text — replace with your own writing.]"
+        }
+      ]
+    }
+  ]
+}

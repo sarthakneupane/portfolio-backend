@@ -14,6 +14,7 @@ use App\Models\TravelCategory;
 use App\Models\TravelPhoto;
 use App\Support\ImageRef;
 use App\Support\MediaLookup;
+use App\Support\PageCopy;
 use Illuminate\Http\JsonResponse;
 
 /**
@@ -58,6 +59,7 @@ class SiteController extends Controller
             'marqueeItems' => $settings['marquee_items'] ?? [],
             'collabAreas' => $settings['collab_areas'] ?? [],
             'education' => (string) ($settings['education'] ?? ''),
+            'copy' => (object) PageCopy::apiShape($settings),
             'timeline' => TimelineEntry::query()->ordered()->get()->map(fn (TimelineEntry $t) => ['title' => $t->title, 'detail' => $t->detail])->all(),
             'skillGroups' => SkillGroup::query()->with('skills')->ordered()->get()
                 ->map(fn (SkillGroup $g) => ['title' => $g->title, 'items' => $g->skills->pluck('name')->all()])->all(),

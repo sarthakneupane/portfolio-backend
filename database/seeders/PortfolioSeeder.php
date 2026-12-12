@@ -16,6 +16,7 @@ use App\Models\TimelineEntry;
 use App\Models\TravelCategory;
 use App\Models\TravelPhoto;
 use App\Support\ArticleBlocks;
+use App\Support\PageCopy;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -58,7 +59,7 @@ class PortfolioSeeder extends Seeder
             'collab_areas' => $data['collabAreas'],
         ];
 
-        foreach ($values as $key => $value) {
+        foreach ([...$values, ...PageCopy::defaults()] as $key => $value) {
             SiteSetting::query()->firstOrCreate(['key' => $key], ['value' => $value]);
         }
     }

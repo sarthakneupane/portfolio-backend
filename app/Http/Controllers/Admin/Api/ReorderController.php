@@ -13,6 +13,8 @@ use App\Models\SocialLink;
 use App\Models\TimelineEntry;
 use App\Models\TravelCategory;
 use App\Models\TravelPhoto;
+use App\Services\FrontendRevalidator;
+use App\Support\FrontendTags;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -34,7 +36,7 @@ class ReorderController extends Controller
         'articles' => Article::class,
     ];
 
-    public function __invoke(Request $request): JsonResponse
+    public function __invoke(Request $request, FrontendRevalidator $revalidator): JsonResponse
     {
         $data = $request->validate([
             'resource' => ['required', 'string', Rule::in(array_keys(self::MODELS))],
@@ -49,6 +51,8 @@ class ReorderController extends Controller
                 $model::query()->whereKey($id)->update(['sort_order' => $index + 1]);
             }
         });
+
+        $revalidator->queue(...FrontendTags::forModel($model));
 
         return response()->json(['message' => 'Order saved.']);
     }

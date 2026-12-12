@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Services\FrontendRevalidator;
+use App\Support\FrontendTags;
 use App\Support\MediaLookup;
 use Illuminate\Support\ServiceProvider;
 use Intervention\Image\Drivers\Gd\Driver;
@@ -28,6 +29,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        foreach (FrontendTags::MODELS as $model => $tags) {
+            $queueRevalidation = fn () => app(FrontendRevalidator::class)->queue(...$tags);
+
+            $model::saved($queueRevalidation);
+            $model::deleted($queueRevalidation);
+        }
     }
 }

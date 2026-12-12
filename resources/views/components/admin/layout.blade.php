@@ -19,6 +19,7 @@
             ['Media library', '/admin/media', 'admin/media*'],
             ['Navigation', '/admin/nav-links', 'admin/nav-links*'],
             ['Social links', '/admin/social-links', 'admin/social-links*'],
+            ['Page content', '/admin/page-content', 'admin/page-content*'],
             ['Site settings', '/admin/settings', 'admin/settings*'],
         ],
     ];

@@ -33,20 +33,32 @@ it('queues tags on model changes and flushes them once when the app terminates',
 it('revalidates the resource tag after a reorder request', function () {
     Http::fake();
     $this->actingAs(User::factory()->create());
+    config(['portfolio.revalidate.secret' => null]);
     $a = makeProject('a');
     $b = makeProject('b');
+    config(['portfolio.revalidate.secret' => 's3cret']);
 
     $this->postJson('/admin/api/reorder', ['resource' => 'projects', 'ids' => [$b->id, $a->id]])->assertOk();
 
+    Http::assertSentCount(1);
     Http::assertSent(fn (Request $request) => $request['tags'] === ['projects']);
 });
 
 it('does not fail the admin request when the frontend is down', function () {
-    Http::fake(fn () => throw new ConnectionException('down'));
+    $attempts = 0;
+    Http::fake(function () use (&$attempts) {
+        $attempts++;
+
+        throw new ConnectionException('down');
+    });
     $this->actingAs(User::factory()->create());
+    config(['portfolio.revalidate.secret' => null]);
     $a = makeProject('a');
+    config(['portfolio.revalidate.secret' => 's3cret']);
 
     $this->postJson('/admin/api/reorder', ['resource' => 'projects', 'ids' => [$a->id]])->assertOk();
+
+    expect($attempts)->toBe(1);
 });
 
 it('sends nothing without a secret', function () {

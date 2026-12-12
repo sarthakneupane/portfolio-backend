@@ -5,6 +5,12 @@ return [
     // Public Next.js site, used for "Preview on site" links.
     'frontend_url' => rtrim((string) env('FRONTEND_URL', 'http://localhost:3000'), '/'),
 
+    // Shared secret for POST {frontend_url}/api/revalidate. Blank disables cache pinging (local dev).
+    'revalidate' => [
+        'secret' => env('REVALIDATE_SECRET'),
+        'timeout' => 3,
+    ],
+
     'media' => [
         'disk' => env('MEDIA_DISK', 'public'),
         'max_upload_kb' => (int) env('MEDIA_MAX_UPLOAD_KB', 20480),

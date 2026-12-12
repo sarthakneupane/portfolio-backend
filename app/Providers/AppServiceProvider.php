@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Services\FrontendRevalidator;
 use App\Support\MediaLookup;
 use Illuminate\Support\ServiceProvider;
 use Intervention\Image\Drivers\Gd\Driver;
@@ -19,6 +20,7 @@ class AppServiceProvider extends ServiceProvider
             fn () => new ImageManager(new Driver),
         );
         $this->app->scoped(MediaLookup::class);
+        $this->app->singleton(FrontendRevalidator::class);
     }
 
     /**

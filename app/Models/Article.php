@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\ArticleStatus;
 use App\Enums\ArticleType;
+use App\Models\Concerns\HasGallery;
 use App\Models\Concerns\HasSortOrder;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
@@ -16,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 ])]
 class Article extends Model
 {
-    use HasSortOrder;
+    use HasGallery, HasSortOrder;
 
     protected $attributes = ['status' => 'draft', 'featured' => false];
 

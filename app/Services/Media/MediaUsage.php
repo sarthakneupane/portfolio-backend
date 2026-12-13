@@ -4,6 +4,7 @@ namespace App\Services\Media;
 
 use App\Models\Article;
 use App\Models\CreativeItem;
+use App\Models\GalleryItem;
 use App\Models\Media;
 use App\Models\Project;
 use App\Models\SiteSetting;
@@ -30,6 +31,15 @@ class MediaUsage
         CreativeItem::query()->where('media_id', $id)->get()->each(fn (CreativeItem $c) => $add('creative_item', $c->id, $c->title));
         TravelPhoto::query()->where('media_id', $id)->get()->each(fn (TravelPhoto $t) => $add('travel_photo', $t->id, $t->theme));
         Article::query()->where('cover_media_id', $id)->get()->each(fn (Article $a) => $add('article', $a->id, $a->title));
+        GalleryItem::query()->where('media_id', $id)->with('galleryable')->get()->each(function (GalleryItem $item) use ($add) {
+            $owner = $item->galleryable;
+
+            if ($owner instanceof TravelPhoto) {
+                $add('travel_photo', $owner->id, $owner->theme);
+            } elseif ($owner instanceof Article) {
+                $add('article', $owner->id, $owner->title);
+            }
+        });
 
         // Image blocks live inside JSON; scan in PHP so it works the same on MySQL and SQLite.
         Article::query()->whereNotNull('blocks')->get(['id', 'title', 'blocks'])

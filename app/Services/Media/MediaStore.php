@@ -45,7 +45,8 @@ class MediaStore
             // Re-encode JPEG/WebP so EXIF (including GPS) is not published.
             if ($mime === 'image/jpeg') {
                 $binary = (string) $image->toJpeg(quality: 90);
-            } elseif ($mime === 'image/webp') {
+            } elseif ($mime === 'image/webp' && $this->webpHasMetadata($binary)) {
+                // Metadata-free WebP (e.g. already compressed in the browser) is kept untouched.
                 $binary = (string) $image->toWebp(quality: 90);
             }
         }
@@ -81,6 +82,47 @@ class MediaStore
         }
 
         $media->delete();
+    }
+
+    /**
+     * Whether a WebP binary carries an EXIF or XMP chunk in its RIFF container.
+     *
+     * Returns true when the structure cannot be parsed, so callers fall back to re-encoding.
+     */
+    private function webpHasMetadata(string $binary): bool
+    {
+        $length = strlen($binary);
+
+        if ($length < 12 || ! str_starts_with($binary, 'RIFF') || substr($binary, 8, 4) !== 'WEBP') {
+            return true;
+        }
+
+        $offset = 12;
+
+        while ($offset < $length) {
+            if ($offset + 8 > $length) {
+                return true;
+            }
+
+            $fourcc = substr($binary, $offset, 4);
+
+            if ($fourcc === 'EXIF' || $fourcc === 'XMP ') {
+                return true;
+            }
+
+            /** @var array{size: int} $unpacked */
+            $unpacked = unpack('Vsize', $binary, $offset + 4);
+            $size = $unpacked['size'];
+            $next = $offset + 8 + $size + ($size % 2);
+
+            if ($offset + 8 + $size > $length) {
+                return true;
+            }
+
+            $offset = $next;
+        }
+
+        return false;
     }
 
     /**

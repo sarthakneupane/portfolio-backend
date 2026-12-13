@@ -2,9 +2,11 @@ import { FileOutlined, UploadOutlined } from '@ant-design/icons';
 import { App, Button, Empty, Flex, Input, Pagination, Spin, Upload } from 'antd';
 import { useCallback, useEffect, useState } from 'react';
 import { request } from '../api';
+import { compressImage } from '../lib/compressImage';
+import { formatBytes } from '../lib/compressPlan';
 
 /** Searchable grid of the media library with an upload button. */
-export default function MediaBrowser({ accept = 'image', onSelect, selectedId = null }) {
+export default function MediaBrowser({ accept = 'image', onSelect, selectedId = null, selectedIds = [], onUploaded }) {
     const { message } = App.useApp();
     const [items, setItems] = useState([]);
     const [meta, setMeta] = useState({ current_page: 1, total: 0, per_page: 24 });
@@ -31,16 +33,28 @@ export default function MediaBrowser({ accept = 'image', onSelect, selectedId = 
     }, [load]);
 
     const upload = async ({ file, onSuccess, onError }) => {
+        const key = file.uid ?? file.name;
+        message.open({ key, type: 'loading', content: `Compressing ${file.name}…`, duration: 0 });
+        const result = await compressImage(file);
+        message.open({ key, type: 'loading', content: `Uploading ${result.file.name}…`, duration: 0 });
+
         const form = new FormData();
-        form.append('files[]', file);
+        form.append('files[]', result.file);
         try {
             const response = await request('/admin/api/media', { method: 'POST', body: form });
             onSuccess(response);
-            message.success(`${file.name} uploaded`);
+            message.open({
+                key,
+                type: 'success',
+                content: result.compressed
+                    ? `${file.name}: ${formatBytes(result.originalSize)} → ${formatBytes(result.newSize)}`
+                    : `${file.name} uploaded`,
+            });
+            onUploaded?.(response.data);
             page === 1 ? load() : setPage(1);
         } catch (error) {
             onError(error);
-            message.error(error.message);
+            message.open({ key, type: 'error', content: error.message });
         }
     };
 
@@ -60,7 +74,7 @@ export default function MediaBrowser({ accept = 'image', onSelect, selectedId = 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(128px, 1fr))', gap: 12 }}>
                         {items.map((item) => (
                             <button key={item.id} type="button" onClick={() => onSelect(item)}
-                                className={`overflow-hidden rounded-lg border bg-white text-left transition hover:shadow ${selectedId === item.id ? 'border-blue-500 ring-2 ring-blue-500' : 'border-slate-200'}`}>
+                                className={`overflow-hidden rounded-lg border bg-white text-left transition hover:shadow ${selectedId === item.id || selectedIds.includes(item.id) ? 'border-blue-500 ring-2 ring-blue-500' : 'border-slate-200'}`}>
                                 {item.thumb ? (
                                     <img src={item.thumb} alt={item.alt || ''} loading="lazy" className="aspect-square w-full object-cover" />
                                 ) : (

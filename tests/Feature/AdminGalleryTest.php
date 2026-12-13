@@ -71,3 +71,26 @@ it('saves a travel story gallery and refuses one on notes', function () {
     unset($note['destination'], $note['featured']);
     $this->post('/admin/notes', $note)->assertSessionHasErrors('gallery_media_ids');
 });
+
+it('keeps a story gallery when an update omits the field and clears it when given an empty list', function () {
+    [$a, $b] = Media::factory()->count(2)->create()->all();
+
+    $this->post('/admin/travel', galleryStoryPayload(['gallery_media_ids' => json_encode([$a->id, $b->id])]));
+    $story = Article::sole();
+
+    $this->put("/admin/travel/{$story->id}", galleryStoryPayload(['title' => 'Langtang 2']))->assertRedirect('/admin/travel');
+    expect($story->fresh()->galleryMediaIds())->toBe([$a->id, $b->id]);
+
+    $this->put("/admin/travel/{$story->id}", galleryStoryPayload(['gallery_media_ids' => '[]']))->assertRedirect('/admin/travel');
+    expect($story->fresh()->galleryMediaIds())->toBe([]);
+});
+
+it('keeps a travel photo gallery when an update omits the field', function () {
+    [$a, $b] = Media::factory()->count(2)->create()->all();
+
+    $this->post('/admin/travel-photos', framePayload(['gallery_media_ids' => json_encode([$a->id, $b->id])]));
+    $photo = TravelPhoto::sole();
+
+    $this->put("/admin/travel-photos/{$photo->id}", framePayload(['theme' => 'Rivers']))->assertRedirect();
+    expect($photo->fresh()->galleryMediaIds())->toBe([$a->id, $b->id]);
+});

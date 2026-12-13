@@ -95,7 +95,10 @@ class ArticleController extends Controller
 
             if ($type === ArticleType::Travel) {
                 $article->travelCategories()->sync($request->input('travel_category_ids', []));
-                $article->syncGallery(GalleryField::parse($request->input('gallery_media_ids')));
+
+                if ($request->has('gallery_media_ids')) {
+                    $article->syncGallery(GalleryField::parse($request->input('gallery_media_ids')));
+                }
             }
         });
     }

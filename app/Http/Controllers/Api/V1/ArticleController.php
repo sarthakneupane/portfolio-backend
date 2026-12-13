@@ -39,7 +39,7 @@ class ArticleController extends Controller
         return Article::query()
             ->where('type', $request->route('type'))
             ->where('status', '!=', ArticleStatus::Hidden->value)
-            ->with('travelCategories');
+            ->with(['travelCategories', 'gallery']);
     }
 
     /**
@@ -47,8 +47,8 @@ class ArticleController extends Controller
      */
     private function preload(Collection $articles, MediaLookup $lookup): void
     {
-        $lookup->preload($articles->pluck('cover_media_id')->merge(
-            $articles->flatMap(fn (Article $article) => ArticleBlocks::mediaIds($article->blocks)),
-        ));
+        $lookup->preload($articles->pluck('cover_media_id')
+            ->merge($articles->flatMap(fn (Article $article) => ArticleBlocks::mediaIds($article->blocks)))
+            ->merge($articles->flatMap(fn (Article $article) => $article->gallery->pluck('media_id'))));
     }
 }

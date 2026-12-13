@@ -54,3 +54,7 @@ it('builds validation rules for every field', function () {
     expect($rules['copy.hero.eyebrow'])->toBe(['nullable', 'string', 'max:255'])
         ->and($rules['copy.aboutIntro.paragraphs'])->toBe(['nullable', 'string', 'max:4000']);
 });
+
+it('ships a default heading for the story gallery', function () {
+    expect(PageCopy::defaultTree()['travelPage']['galleryTitle'])->toBe('Gallery');
+});

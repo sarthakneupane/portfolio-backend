@@ -5,6 +5,8 @@ namespace App\Models\Concerns;
 use App\Models\GalleryItem;
 use App\Services\FrontendRevalidator;
 use App\Support\FrontendTags;
+use App\Support\ImageRef;
+use App\Support\MediaLookup;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 /**
@@ -29,6 +31,20 @@ trait HasGallery
     public function galleryMediaIds(): array
     {
         return $this->gallery->pluck('media_id')->map(fn ($id) => (int) $id)->values()->all();
+    }
+
+    /**
+     * The gallery as API image refs; images whose media is gone are left out.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function galleryImages(MediaLookup $lookup, string $fallbackAlt): array
+    {
+        return $this->gallery
+            ->map(fn (GalleryItem $item) => ImageRef::withSizes($lookup->get($item->media_id), $fallbackAlt))
+            ->filter(fn (array $ref) => $ref['src'] !== null)
+            ->values()
+            ->all();
     }
 
     /**

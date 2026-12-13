@@ -89,7 +89,7 @@ final class PageCopy
             ]],
             'aboutPage' => self::page('Page — About', 'ABOUT', 'The person behind the work.', 'About', 'About Sarthak Neupane — IT student, full-stack developer, designer and visual editor from Biratnagar, Nepal.'),
             'workPage' => self::page('Page — Work', 'WORK', 'Built & made.', 'Work', 'Selected development projects and creative work by Sarthak Neupane: SathiPro, EZ-Bus, a PUBG Mobile championship site and creative media.'),
-            'travelPage' => self::page('Page — Travel', 'FIELD NOTES · TRAVEL JOURNAL', 'Out there, somewhere.', 'Travel Journal', 'Field notes and travel stories — treks, road trips and destinations in Nepal and beyond.', 'New roads, unfamiliar places, mountain trails, long journeys, and the stories worth bringing home.'),
+            'travelPage' => self::page('Page — Travel', 'FIELD NOTES · TRAVEL JOURNAL', 'Out there, somewhere.', 'Travel Journal', 'Field notes and travel stories — treks, road trips and destinations in Nepal and beyond.', 'New roads, unfamiliar places, mountain trails, long journeys, and the stories worth bringing home.', ['galleryTitle' => self::text('Story gallery heading', 'Gallery')]),
             'notesPage' => self::page('Page — Notes', 'WRITING', 'Notes from the process.', 'Notes', 'Notes from the process — writing on building software, design and travel.'),
             'contactPage' => ['label' => 'Page — Contact (search results)', 'fields' => [
                 'metaTitle' => self::text('Search/browser title', 'Contact'),
@@ -263,9 +263,10 @@ final class PageCopy
     }
 
     /**
+     * @param  array<string, array{label: string, type: string, max: int, default: string}>  $extra  Extra fields placed before the search meta fields.
      * @return array{label: string, fields: array<string, array{label: string, type: string, max: int, default: string}>}
      */
-    private static function page(string $sectionLabel, string $label, string $title, string $metaTitle, string $metaDescription, ?string $body = null): array
+    private static function page(string $sectionLabel, string $label, string $title, string $metaTitle, string $metaDescription, ?string $body = null, array $extra = []): array
     {
         $fields = [
             'label' => self::text('Small label', $label),
@@ -274,6 +275,10 @@ final class PageCopy
 
         if ($body !== null) {
             $fields['body'] = self::area('Intro text', $body);
+        }
+
+        foreach ($extra as $key => $field) {
+            $fields[$key] = $field;
         }
 
         $fields['metaTitle'] = self::text('Search/browser title', $metaTitle);

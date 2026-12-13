@@ -28,7 +28,7 @@ class SiteController extends Controller
         $settings = SiteSetting::allValues();
         $name = (string) ($settings['site.name'] ?? '');
         $creative = CreativeItem::query()->ordered()->get();
-        $photos = TravelPhoto::query()->ordered()->get();
+        $photos = TravelPhoto::query()->with('gallery')->ordered()->get();
 
         $lookup->preload([
             $settings['site.cv_media_id'] ?? null,
@@ -36,6 +36,7 @@ class SiteController extends Controller
             $settings['site.portrait2_media_id'] ?? null,
             ...$creative->pluck('media_id'),
             ...$photos->pluck('media_id'),
+            ...$photos->flatMap(fn (TravelPhoto $p) => $p->gallery->pluck('media_id')),
         ]);
 
         $cv = $lookup->get($settings['site.cv_media_id'] ?? null);
@@ -83,7 +84,8 @@ class SiteController extends Controller
                 'id' => $p->key,
                 'theme' => $p->theme,
                 'aspect' => $p->aspect,
-                'image' => ImageRef::make($lookup->get($p->media_id), $p->theme, 'md'),
+                'image' => ImageRef::withSizes($lookup->get($p->media_id), $p->theme),
+                'gallery' => $p->galleryImages($lookup, $p->theme),
             ])->all(),
         ]]);
     }

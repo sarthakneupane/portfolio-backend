@@ -138,3 +138,31 @@ it('sends cache and CORS headers', function () {
         ->assertHeaderContains('Cache-Control', 'max-age=60')
         ->assertHeaderContains('Cache-Control', 'public');
 });
+
+it('serves gallery images with thumb and medium sizes for frames and travel stories', function () {
+    $cover = Media::factory()->create(['alt' => 'Cover']);
+    $one = Media::factory()->create(['alt' => 'Prayer flags']);
+    $two = Media::factory()->create(['alt' => 'Ridge']);
+    $photo = TravelPhoto::create(['key' => 'road', 'theme' => 'Roads', 'aspect' => 'landscape', 'media_id' => $cover->id]);
+    $photo->syncGallery([$two->id, $one->id]);
+    TravelPhoto::create(['key' => 'empty', 'theme' => 'Empty', 'aspect' => 'portrait']);
+    article()->syncGallery([$one->id]);
+
+    $this->getJson('/api/v1/site')->assertOk()
+        ->assertJsonPath('data.travelPhotos.0.image', ['src' => $cover->url('lg'), 'alt' => 'Cover', 'thumb' => $cover->url('thumb'), 'medium' => $cover->url('md')])
+        ->assertJsonPath('data.travelPhotos.0.gallery.0', ['src' => $two->url('lg'), 'alt' => 'Ridge', 'thumb' => $two->url('thumb'), 'medium' => $two->url('md')])
+        ->assertJsonPath('data.travelPhotos.0.gallery.1.alt', 'Prayer flags')
+        ->assertJsonPath('data.travelPhotos.1.gallery', []);
+
+    $this->getJson('/api/v1/travel/langtang')->assertOk()
+        ->assertJsonPath('data.gallery.0.src', $one->url('lg'))
+        ->assertJsonPath('data.gallery.0.thumb', $one->url('thumb'));
+
+    $this->getJson('/api/v1/travel')->assertOk()->assertJsonPath('data.0.gallery.0.alt', 'Prayer flags');
+});
+
+it('does not add a gallery to notes', function () {
+    article(['type' => ArticleType::Note, 'slug' => 'booking-systems', 'title' => 'Booking systems', 'topic' => 'Engineering', 'destination' => null]);
+
+    $this->getJson('/api/v1/notes')->assertOk()->assertJsonMissingPath('data.0.gallery');
+});

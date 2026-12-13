@@ -39,6 +39,7 @@ class ArticleResource extends JsonResource
         if ($this->type === ArticleType::Travel) {
             $data['destination'] = (string) $this->destination;
             $data['categories'] = $this->travelCategories->pluck('name')->all();
+            $data['gallery'] = $this->galleryImages($lookup, $this->title);
             if ($this->featured) {
                 $data['featured'] = true;
             }

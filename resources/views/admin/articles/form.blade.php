@@ -66,6 +66,12 @@
             </section>
 
             @if ($isTravel)
+                <section class="space-y-3 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                    @include('admin.partials.field', ['field' => $field('gallery_media_ids', 'Gallery images', 'gallery', ['hint' => 'Shown as a gallery below the story. Drag to reorder.']), 'value' => null, 'previews' => ['gallery_media_ids' => $galleryPreviews]])
+                </section>
+            @endif
+
+            @if ($isTravel)
                 <section class="space-y-2 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                     <h2 class="text-sm font-semibold">Travel categories</h2>
                     @forelse ($categories as $category)

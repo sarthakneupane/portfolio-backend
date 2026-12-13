@@ -32,6 +32,13 @@
                     'accept' => $field['accept'] ?? 'image',
                 ]" />
                 @break
+            @case('gallery')
+                <x-island name="media-gallery-picker" :props="[
+                    'name' => $name,
+                    'items' => $previews[$name] ?? [],
+                    'max' => \App\Support\GalleryField::MAX,
+                ]" />
+                @break
             @case('tags')
                 <x-island name="tags-input" :props="['name' => $name, 'value' => array_values(array_filter((array) ($current ?? [])))]" />
                 @break

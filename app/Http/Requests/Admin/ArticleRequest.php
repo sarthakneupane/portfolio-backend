@@ -6,6 +6,7 @@ use App\Enums\ArticleStatus;
 use App\Enums\ArticleType;
 use App\Models\Article;
 use App\Support\ArticleBlocks;
+use App\Support\GalleryField;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -47,6 +48,7 @@ class ArticleRequest extends FormRequest
             'travel_category_ids' => ['nullable', 'array'],
             'travel_category_ids.*' => ['integer', 'exists:travel_categories,id'],
             'blocks' => ['required', 'string'],
+            'gallery_media_ids' => $type === ArticleType::Travel ? GalleryField::rules() : ['prohibited'],
         ];
     }
 

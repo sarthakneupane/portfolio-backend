@@ -7,6 +7,7 @@ use App\Admin\AdminResources;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Admin\MediaResource;
 use App\Models\Media;
+use App\Support\GalleryField;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -86,19 +87,27 @@ class ResourceController extends Controller
     private function form(string $definition, Model $record): View
     {
         $values = $definition::values($record);
-        $mediaFields = collect($definition::fields())->where('type', 'media')->pluck('name');
+        $fields = collect($definition::fields());
+        $mediaFields = $fields->where('type', 'media')->pluck('name');
+        $galleryFields = $fields->where('type', 'gallery')->pluck('name');
         $ids = $mediaFields->map(fn (string $name) => (int) old($name, $values[$name] ?? 0))->filter();
         $media = Media::query()->whereIn('id', $ids)->get()->keyBy('id');
+
+        $previews = $mediaFields->mapWithKeys(function (string $name) use ($media, $values) {
+            $found = $media->get((int) old($name, $values[$name] ?? 0));
+
+            return [$name => $found ? (new MediaResource($found))->resolve() : null];
+        })->all();
+
+        foreach ($galleryFields as $name) {
+            $previews[$name] = GalleryField::previews(GalleryField::parse(old($name, $values[$name] ?? [])));
+        }
 
         return view('admin.resources.form', [
             'definition' => $definition,
             'record' => $record,
             'values' => $values,
-            'previews' => $mediaFields->mapWithKeys(function (string $name) use ($media, $values) {
-                $found = $media->get((int) old($name, $values[$name] ?? 0));
-
-                return [$name => $found ? (new MediaResource($found))->resolve() : null];
-            })->all(),
+            'previews' => $previews,
         ]);
     }
 }

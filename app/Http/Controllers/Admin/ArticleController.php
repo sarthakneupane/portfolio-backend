@@ -11,6 +11,7 @@ use App\Models\Article;
 use App\Models\Media;
 use App\Models\TravelCategory;
 use App\Support\ArticleBlocks;
+use App\Support\GalleryField;
 use App\Support\Slug;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -81,7 +82,7 @@ class ArticleController extends Controller
         $type = $request->articleType();
 
         DB::transaction(function () use ($request, $article, $type) {
-            $article->fill($request->safe()->except(['slug', 'blocks', 'travel_category_ids']));
+            $article->fill($request->safe()->except(['slug', 'blocks', 'travel_category_ids', 'gallery_media_ids']));
             $article->type = $type;
             $article->slug = Slug::unique(Article::query()->where('type', $type->value), $request->input('slug') ?: $request->input('title'), $article->id);
             $article->blocks = $request->blocks();
@@ -94,6 +95,7 @@ class ArticleController extends Controller
 
             if ($type === ArticleType::Travel) {
                 $article->travelCategories()->sync($request->input('travel_category_ids', []));
+                $article->syncGallery(GalleryField::parse($request->input('gallery_media_ids')));
             }
         });
     }
@@ -114,6 +116,7 @@ class ArticleController extends Controller
             'article' => $article,
             'categories' => $type === ArticleType::Travel ? TravelCategory::query()->ordered()->get() : collect(),
             'selectedCategories' => array_map('intval', old('travel_category_ids', $article->exists ? $article->travelCategories->pluck('id')->all() : [])),
+            'galleryPreviews' => $type === ArticleType::Travel ? GalleryField::previews(GalleryField::parse(old('gallery_media_ids', $article->galleryMediaIds()))) : [],
             'coverPreview' => $cover ? (new MediaResource($cover))->resolve() : null,
             'editorProps' => [
                 'name' => 'blocks',

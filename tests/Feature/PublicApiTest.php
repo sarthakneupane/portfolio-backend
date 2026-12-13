@@ -56,7 +56,7 @@ it('returns site-wide data in the frontend shapes', function () {
         ->assertJsonPath('data.creativeItems.0.id', 'graphic')
         ->assertJsonPath('data.creativeItems.0.shape', 'tall')
         ->assertJsonPath('data.travelFilters', ['All Stories', 'Trekking'])
-        ->assertJsonPath('data.travelPhotos.0', ['id' => 'road', 'theme' => 'Roads', 'aspect' => 'landscape', 'image' => ['src' => null, 'alt' => 'Roads', 'label' => 'Upload an image in the admin']]);
+        ->assertJsonPath('data.travelPhotos.0', ['id' => 'road', 'theme' => 'Roads', 'aspect' => 'landscape', 'image' => ['src' => null, 'alt' => 'Roads', 'label' => 'Upload an image in the admin'], 'gallery' => []]);
 });
 
 it('lists visible projects with positional index and omits empty href', function () {

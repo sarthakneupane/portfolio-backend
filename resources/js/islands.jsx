@@ -1,6 +1,7 @@
 import { App as AntApp, ConfigProvider } from 'antd';
 import { createRoot } from 'react-dom/client';
 import BlockEditor from './islands/BlockEditor';
+import MediaGalleryPicker from './islands/MediaGalleryPicker';
 import MediaLibrary from './islands/MediaLibrary';
 import MediaPicker from './islands/MediaPicker';
 import SortableList from './islands/SortableList';
@@ -9,6 +10,7 @@ import TagsInput from './islands/TagsInput';
 // name used in <x-island name="..."> → React component
 const registry = {
     'block-editor': BlockEditor,
+    'media-gallery-picker': MediaGalleryPicker,
     'media-library': MediaLibrary,
     'media-picker': MediaPicker,
     'sortable-list': SortableList,

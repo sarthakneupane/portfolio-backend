@@ -55,6 +55,12 @@ it('rejects galleries that are too large, unknown, non-image or malformed', func
     expect(TravelPhoto::count())->toBe(0);
 });
 
+it('rejects a non-string gallery value and non-integer ids without erroring', function () {
+    $this->post('/admin/travel-photos', framePayload(['gallery_media_ids' => ['x']]))->assertSessionHasErrors('gallery_media_ids');
+    $this->post('/admin/travel-photos', framePayload(['gallery_media_ids' => '[1.5]']))->assertSessionHasErrors('gallery_media_ids');
+    $this->post('/admin/travel-photos', framePayload(['gallery_media_ids' => '["1.5"]']))->assertSessionHasErrors('gallery_media_ids');
+});
+
 it('saves a travel story gallery and refuses one on notes', function () {
     [$a, $b] = Media::factory()->count(2)->create()->all();
 

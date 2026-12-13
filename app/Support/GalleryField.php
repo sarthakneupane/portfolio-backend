@@ -28,6 +28,14 @@ final class GalleryField
     }
 
     /**
+     * A strictly integer id: an int, or a string of digits only.
+     */
+    private static function isId(mixed $value): bool
+    {
+        return is_int($value) || (is_string($value) && ctype_digit($value));
+    }
+
+    /**
      * @param  list<int>  $ids
      * @return list<array<string, mixed>>
      */
@@ -48,10 +56,10 @@ final class GalleryField
      */
     public static function rules(): array
     {
-        return ['nullable', 'string', function (string $attribute, mixed $value, Closure $fail): void {
-            $decoded = json_decode((string) $value, true);
+        return ['bail', 'nullable', 'string', function (string $attribute, mixed $value, Closure $fail): void {
+            $decoded = is_string($value) ? json_decode($value, true) : null;
 
-            if (! is_array($decoded) || ! array_is_list($decoded) || count(array_filter($decoded, 'is_numeric')) !== count($decoded)) {
+            if (! is_array($decoded) || ! array_is_list($decoded) || count(array_filter($decoded, self::isId(...))) !== count($decoded)) {
                 $fail('The gallery could not be read. Reload the page and try again.');
 
                 return;

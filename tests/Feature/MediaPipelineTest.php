@@ -103,3 +103,20 @@ it('finds every usage and refuses to delete media in use', function () {
     app(MediaStore::class)->delete($unused);
     expect($unused->fresh()->trashed())->toBeTrue();
 });
+
+it('scales heavy originals down to the maximum edge and records the new size', function () {
+    $jpeg = app(MediaStore::class)->store(UploadedFile::fake()->image('camera.jpg', 4000, 3000));
+    $png = app(MediaStore::class)->store(UploadedFile::fake()->image('wide.png', 3000, 1000));
+
+    expect($jpeg->width)->toBe(2560)
+        ->and($jpeg->height)->toBe(1920)
+        ->and($png->width)->toBe(2560)
+        ->and($png->height)->toBe(853)
+        ->and($jpeg->size_bytes)->toBe(Storage::disk('public')->size($jpeg->path));
+});
+
+it('leaves originals within the maximum edge at their own size', function () {
+    $media = app(MediaStore::class)->store(UploadedFile::fake()->image('ok.jpg', 2000, 1500));
+
+    expect($media->width)->toBe(2000)->and($media->height)->toBe(1500);
+});

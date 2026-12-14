@@ -19,7 +19,7 @@ function article(array $overrides = []): Article
 {
     return Article::create([
         'type' => ArticleType::Travel, 'slug' => 'langtang', 'title' => 'Langtang Valley', 'excerpt' => 'A trek',
-        'category' => 'Trekking', 'destination' => 'Langtang Valley, Nepal', 'status' => ArticleStatus::Draft,
+        'category' => 'Trekking', 'destination' => 'Langtang Valley, Nepal', 'status' => ArticleStatus::Published, 'published_at' => '2026-10-01 09:00:00',
         'blocks' => [['type' => 'heading', 'id' => 'overview', 'text' => 'Overview'], ['type' => 'paragraph', 'text' => 'We walked.']],
         ...$overrides,
     ]);
@@ -79,24 +79,24 @@ it('lists visible projects with positional index and omits empty href', function
         ->assertJsonMissingPath('data.1.href');
 });
 
-it('shows drafts with the draft flag and hides hidden articles', function () {
+it('only serves published articles', function () {
     $category = TravelCategory::create(['name' => 'Trekking', 'slug' => 'trekking']);
-    article()->travelCategories()->attach($category);
+    article(['slug' => 'live', 'status' => ArticleStatus::Published, 'published_at' => '2026-10-01 09:00:00'])->travelCategories()->attach($category);
+    article(['slug' => 'wip', 'status' => ArticleStatus::Draft]);
     article(['slug' => 'secret', 'status' => ArticleStatus::Hidden]);
 
     $this->getJson('/api/v1/travel')
         ->assertOk()
         ->assertJsonCount(1, 'data')
-        ->assertJsonPath('data.0.slug', 'langtang')
-        ->assertJsonPath('data.0.draft', true)
-        ->assertJsonPath('data.0.readingTime', 'Draft')
+        ->assertJsonPath('data.0.slug', 'live')
+        ->assertJsonPath('data.0.draft', false)
         ->assertJsonPath('data.0.categories', ['Trekking'])
         ->assertJsonPath('data.0.destination', 'Langtang Valley, Nepal')
-        ->assertJsonMissingPath('data.0.date')
         ->assertJsonMissingPath('data.0.featured')
         ->assertJsonMissingPath('data.0.subtitle');
 
-    $this->getJson('/api/v1/travel/secret')->assertNotFound()->assertExactJson(['message' => 'Not found.']);
+    $this->getJson('/api/v1/travel/wip')->assertNotFound()->assertExactJson(['message' => 'Not found.']);
+    $this->getJson('/api/v1/travel/secret')->assertNotFound();
     $this->getJson('/api/v1/travel/nope')->assertNotFound()->assertExactJson(['message' => 'Not found.']);
 });
 

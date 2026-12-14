@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\ContactMessage;
+use App\Models\SocialLink;
 use App\Models\User;
 
 function validMessage(array $overrides = []): array
@@ -47,19 +48,28 @@ it('requires login for the admin inbox', function () {
     $this->get('/admin/messages')->assertRedirect('/admin/login');
 });
 
-it('lists messages, marks them read when opened, and deletes them', function () {
+it('lists messages, toggles read with the button, and deletes them', function () {
     $this->actingAs(User::factory()->create());
     $message = ContactMessage::create(validMessage());
 
     $this->get('/admin/messages')->assertOk()->assertSee('Ada Visitor');
     $this->get('/admin/messages?filter=unread')->assertOk()->assertSee('Ada Visitor');
 
-    $this->get("/admin/messages/{$message->id}")->assertOk()->assertSee('I would love to work with you');
+    // Opening a message leaves it unread and offers "Mark as read".
+    $this->get("/admin/messages/{$message->id}")
+        ->assertOk()
+        ->assertSee('I would love to work with you')
+        ->assertSee('Mark as read')
+        ->assertDontSee('Mark as unread');
+    expect($message->fresh()->isRead())->toBeFalse();
+
+    $this->patch("/admin/messages/{$message->id}/read")->assertRedirect()->assertSessionHas('status', 'Marked as read.');
     expect($message->fresh()->isRead())->toBeTrue();
 
+    $this->get("/admin/messages/{$message->id}")->assertSee('Mark as unread')->assertDontSee('Mark as read');
     $this->get('/admin/messages?filter=unread')->assertOk()->assertDontSee('Ada Visitor');
 
-    $this->patch("/admin/messages/{$message->id}/read")->assertRedirect();
+    $this->patch("/admin/messages/{$message->id}/read")->assertRedirect()->assertSessionHas('status', 'Marked as unread.');
     expect($message->fresh()->isRead())->toBeFalse();
 
     $this->delete("/admin/messages/{$message->id}")->assertRedirect('/admin/messages');
@@ -75,7 +85,19 @@ it('renders the dashboard charts', function () {
 
 it('renders list pages server-side without JavaScript', function () {
     $this->actingAs(User::factory()->create());
-    \App\Models\SocialLink::create(['label' => 'GitHub Test Link', 'url' => 'https://github.com/x', 'sort_order' => 1]);
+    SocialLink::create(['label' => 'GitHub Test Link', 'url' => 'https://github.com/x', 'sort_order' => 1]);
 
     $this->get('/admin/social-links')->assertOk()->assertSee('GitHub Test Link')->assertSee('data-sortable', false);
+});
+
+it('searches messages by name, email, subject and body, keeping the unread filter', function () {
+    $this->actingAs(User::factory()->create());
+    ContactMessage::create(['name' => 'Asha Rai', 'email' => 'asha@example.test', 'subject' => 'Booking site', 'message' => 'Need a booking platform.']);
+    $read = ContactMessage::create(['name' => 'Bikash', 'email' => 'bikash@example.test', 'subject' => 'Hello', 'message' => 'Loved the booking article.']);
+    $read->markAsRead();
+
+    $this->get('/admin/messages?search=asha')->assertOk()->assertSee('Asha Rai')->assertDontSee('Bikash');
+    $this->get('/admin/messages?search=booking')->assertOk()->assertSee('Asha Rai')->assertSee('Bikash');
+    $this->get('/admin/messages?search=booking&filter=unread')->assertOk()->assertSee('Asha Rai')->assertDontSee('Bikash');
+    $this->get('/admin/messages?search=zzz')->assertOk()->assertSee('No messages match your search.');
 });

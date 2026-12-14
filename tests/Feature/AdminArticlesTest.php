@@ -74,7 +74,8 @@ it('edits a story and keeps media previews for image blocks', function () {
     ]);
 
     $this->get("/admin/travel/{$story->id}/edit")->assertOk()
-        ->assertSee('data-island="block-editor"', false)
+        ->assertSee('data-blocks', false)
+        ->assertDontSee('data-island', false)
         ->assertSee('trail.jpg');
 
     $this->get("/admin/notes/{$story->id}/edit")->assertNotFound();
@@ -155,4 +156,32 @@ it('keeps the existing publication date when re-saved with a blank date', functi
     $this->put("/admin/travel/{$story->id}", storyPayload(['slug' => 's', 'status' => 'published', 'published_at' => '']))->assertRedirect();
 
     expect($story->fresh()->published_at->format('Y-m-d H:i'))->toBe('2026-01-01 00:00');
+});
+
+it('renders the block editor and gallery picker as plain Blade with server-side errors', function () {
+    $photo = Media::factory()->create(['original_name' => 'trail.jpg']);
+    $story = Article::create([
+        'type' => ArticleType::Travel, 'slug' => 'blade', 'title' => 'Story', 'excerpt' => 'e', 'category' => 'Trekking',
+        'destination' => 'Nepal', 'status' => ArticleStatus::Draft,
+        'blocks' => [
+            ['type' => 'heading', 'id' => 'start', 'text' => 'Start here'],
+            ['type' => 'route', 'title' => 'Day plan', 'stages' => [['label' => 'A → B', 'detail' => 'Long day']]],
+            ['type' => 'tips', 'title' => 'Pack', 'items' => ['Boots', 'Water']],
+        ],
+    ]);
+    $story->syncGallery([$photo->id]);
+
+    $this->get("/admin/travel/{$story->id}/edit")->assertOk()
+        ->assertSee('data-block-template="image"', false)
+        ->assertSee('value="Start here"', false)
+        ->assertSee('A → B')
+        ->assertSee('data-tag="Boots"', false)
+        ->assertSee('data-gallery', false)
+        ->assertSee("data-id=\"{$photo->id}\"", false);
+
+    $this->from("/admin/travel/{$story->id}/edit")
+        ->put("/admin/travel/{$story->id}", storyPayload(['blocks' => json_encode([['type' => 'heading', 'text' => '']])]))
+        ->assertRedirect("/admin/travel/{$story->id}/edit");
+
+    $this->get("/admin/travel/{$story->id}/edit")->assertSee('text-xs text-red-600', false)->assertSee('is required');
 });

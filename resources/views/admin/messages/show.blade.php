@@ -20,9 +20,9 @@
                 <form method="POST" action="{{ route('admin.messages.read', $message) }}">
                     @csrf
                     @method('PATCH')
-                    <button type="submit" class="btn-secondary">Mark as unread</button>
+                    <button type="submit" class="btn-secondary">{{ $message->isRead() ? 'Mark as unread' : 'Mark as read' }}</button>
                 </form>
-                <form method="POST" action="{{ route('admin.messages.destroy', $message) }}" class="ml-auto" onsubmit="return confirm('Delete this message permanently?')">
+                <form method="POST" action="{{ route('admin.messages.destroy', $message) }}" class="ml-auto" data-confirm="Delete this message permanently? This cannot be undone.">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn-danger">Delete</button>

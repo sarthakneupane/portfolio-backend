@@ -50,8 +50,9 @@ it('creates an admin account from the console', function () {
         ->assertFailed();
 });
 
-it('renders island mount points with JSON props', function () {
-    $this->blade('<x-island name="tags-input" :props="[\'name\' => \'tech\', \'value\' => [\'PHP\']]" />')
-        ->assertSee('data-island="tags-input"', false)
-        ->assertSee('&quot;value&quot;:[&quot;PHP&quot;]', false);
+it('renders the tags input without a JS framework', function () {
+    $this->blade('<x-admin.tags-input name="tech" :value="[\'PHP\', \'\']" />')
+        ->assertSee('data-tags', false)
+        ->assertSee('data-tag="PHP"', false)
+        ->assertDontSee('data-island', false);
 });

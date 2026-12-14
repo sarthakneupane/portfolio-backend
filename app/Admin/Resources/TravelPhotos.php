@@ -20,6 +20,11 @@ class TravelPhotos extends AdminResource
         return TravelPhoto::class;
     }
 
+    public static function usesModal(): bool
+    {
+        return false;
+    }
+
     public static function title(): string
     {
         return 'Travel photos';

@@ -54,7 +54,11 @@ it('serves seeded projects in the frontend order and shape', function () {
         ->and($projects[0]['highlights'])->toBe($data['projects'][0]['highlights'])
         ->and($projects[0]['tech'])->toBe($data['projects'][0]['tech']);
 
+    // Seeded stories are drafts, which the API does not serve until they are published.
     $firstStory = $data['travelStories'][0];
+    $this->getJson("/api/v1/travel/{$firstStory['slug']}")->assertNotFound();
+    Article::query()->update(['status' => ArticleStatus::Published->value]);
+
     $this->getJson("/api/v1/travel/{$firstStory['slug']}")->assertOk()
         ->assertJsonPath('data.categories', $firstStory['categories'])
         ->assertJsonPath('data.blocks.0', $firstStory['blocks'][0]);

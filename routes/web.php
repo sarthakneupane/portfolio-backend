@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\Api\ReorderController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\PageContentController;
 use App\Http\Controllers\Admin\ResourceController;
@@ -24,7 +25,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
         Route::get('/', DashboardController::class)->name('dashboard');
-        Route::view('media', 'admin.media')->name('media');
+
+        Route::controller(MediaLibraryController::class)->prefix('media')->name('media.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+            Route::get('picker', 'picker')->name('picker');
+            Route::patch('{media}', 'update')->name('update')->whereNumber('media');
+            Route::delete('{media}', 'destroy')->name('destroy')->whereNumber('media');
+        });
 
         Route::prefix('api')->name('api.')->group(function () {
             Route::get('media', [MediaApiController::class, 'index'])->name('media.index');

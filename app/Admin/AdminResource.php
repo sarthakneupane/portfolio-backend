@@ -27,6 +27,12 @@ abstract class AdminResource
     /** @return array<string, mixed> */
     abstract public static function rules(?Model $record): array;
 
+    /** Add/edit open in a dialog on the list page; false renders a full-page form instead. */
+    public static function usesModal(): bool
+    {
+        return true;
+    }
+
     public static function table(): string
     {
         $model = static::model();

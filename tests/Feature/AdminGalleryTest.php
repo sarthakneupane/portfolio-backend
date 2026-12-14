@@ -36,7 +36,7 @@ it('saves a travel photo gallery in order and reloads it in the form', function 
 
     $this->get("/admin/travel-photos/{$photo->id}/edit")
         ->assertOk()
-        ->assertSee('media-gallery-picker', false)
+        ->assertSee('data-gallery', false)
         ->assertSee($a->original_name);
 
     $this->put("/admin/travel-photos/{$photo->id}", framePayload(['gallery_media_ids' => '[]']))->assertRedirect();
@@ -71,7 +71,7 @@ it('saves a travel story gallery and refuses one on notes', function () {
     expect($story->type)->toBe(ArticleType::Travel)
         ->and($story->galleryMediaIds())->toBe([$a->id, $b->id]);
 
-    $this->get("/admin/travel/{$story->id}/edit")->assertOk()->assertSee('media-gallery-picker', false);
+    $this->get("/admin/travel/{$story->id}/edit")->assertOk()->assertSee('data-gallery', false);
 
     $note = galleryStoryPayload(['topic' => 'Engineering', 'gallery_media_ids' => json_encode([$a->id])]);
     unset($note['destination'], $note['featured']);

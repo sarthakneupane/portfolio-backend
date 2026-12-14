@@ -28,18 +28,12 @@
     "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
   },
   "resources/css/app.css": {
-    "file": "assets/app-CI1T3wyv.css",
+    "file": "assets/app-CeZzNNLl.css",
     "name": "app",
     "names": [
       "app.css"
     ],
     "src": "resources/css/app.css",
-    "isEntry": true
-  },
-  "resources/js/islands.jsx": {
-    "file": "assets/islands-DCdX9vMh.js",
-    "name": "islands",
-    "src": "resources/js/islands.jsx",
     "isEntry": true
   }
 }

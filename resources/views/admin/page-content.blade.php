@@ -80,8 +80,13 @@
                                 $placeholder = \App\Support\PageCopy::defaultText($spec);
                             @endphp
                             <div class="flex w-full flex-col gap-1.5">
-                                <label for="{{ $inputId }}" class="text-xs font-medium text-ad-text">{{ $spec['label'] }}</label>
-                                @if ($spec['type'] === 'text')
+                                <label @if ($spec['type'] !== 'media') for="{{ $inputId }}" @endif class="text-xs font-medium text-ad-text">{{ $spec['label'] }}</label>
+                                @if ($spec['type'] === 'media')
+                                    <x-admin.media-picker
+                                        :name="$inputName"
+                                        :value="$current ? (int) $current : null"
+                                        :preview="$previews[(int) $current] ?? null" />
+                                @elseif ($spec['type'] === 'text')
                                     <input id="{{ $inputId }}" type="text" name="{{ $inputName }}" value="{{ $current }}" placeholder="{{ $placeholder }}" maxlength="{{ $spec['max'] }}" class="{{ $inputClass }}">
                                 @else
                                     <textarea id="{{ $inputId }}" name="{{ $inputName }}" rows="{{ $spec['type'] === 'paragraphs' ? 6 : 3 }}" placeholder="{{ $placeholder }}" class="{{ $inputClass }}">{{ $current }}</textarea>

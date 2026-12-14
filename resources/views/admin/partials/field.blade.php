@@ -1,8 +1,11 @@
 @php
     $name = $field['name'];
     $type = $field['type'];
-    $current = old($name, $value);
-    $error = $errors->first($name) ?: $errors->first($name.'.*');
+    // $useOld = false renders a form that was not the one just submitted (several forms can share a page).
+    $useOld = $useOld ?? true;
+    $fid = ($idPrefix ?? '').'field-'.$name;
+    $current = $useOld ? old($name, $value) : $value;
+    $error = $useOld ? ($errors->first($name) ?: $errors->first($name.'.*')) : null;
 @endphp
 <div class="space-y-1.5">
     @if ($type === 'checkbox')
@@ -12,38 +15,33 @@
             {{ $field['label'] }}
         </label>
     @else
-        <label for="field-{{ $name }}" class="block text-sm font-medium text-slate-700">{{ $field['label'] }}</label>
+        <label for="{{ $fid }}" class="block text-sm font-medium text-slate-700">{{ $field['label'] }}</label>
         @switch($type)
             @case('textarea')
-                <textarea id="field-{{ $name }}" name="{{ $name }}" rows="4" class="input">{{ $current }}</textarea>
+                <textarea id="{{ $fid }}" name="{{ $name }}" rows="4" class="input">{{ $current }}</textarea>
                 @break
             @case('select')
-                <select id="field-{{ $name }}" name="{{ $name }}" class="input">
+                <select id="{{ $fid }}" name="{{ $name }}" class="input">
                     @foreach ($field['options'] as $optionValue => $optionLabel)
                         <option value="{{ $optionValue }}" @selected((string) $current === (string) $optionValue)>{{ $optionLabel }}</option>
                     @endforeach
                 </select>
                 @break
             @case('media')
-                <x-island name="media-picker" :props="[
-                    'name' => $name,
-                    'value' => $current ? (int) $current : null,
-                    'preview' => $previews[$name] ?? null,
-                    'accept' => $field['accept'] ?? 'image',
-                ]" />
+                <x-admin.media-picker
+                    :name="$name"
+                    :value="$current ? (int) $current : null"
+                    :preview="$previews[$name] ?? null"
+                    :accept="$field['accept'] ?? 'image'" />
                 @break
             @case('gallery')
-                <x-island name="media-gallery-picker" :props="[
-                    'name' => $name,
-                    'items' => $previews[$name] ?? [],
-                    'max' => \App\Support\GalleryField::MAX,
-                ]" />
+                <x-admin.gallery-picker :name="$name" :items="$previews[$name] ?? []" :max="\App\Support\GalleryField::MAX" />
                 @break
             @case('tags')
-                <x-island name="tags-input" :props="['name' => $name, 'value' => array_values(array_filter((array) ($current ?? [])))]" />
+                <x-admin.tags-input :name="$name" :value="(array) ($current ?? [])" />
                 @break
             @default
-                <input id="field-{{ $name }}" type="{{ $type === 'url' ? 'url' : 'text' }}" name="{{ $name }}" value="{{ $current }}" class="input">
+                <input id="{{ $fid }}" type="{{ $type === 'url' ? 'url' : 'text' }}" name="{{ $name }}" value="{{ $current }}" class="input">
         @endswitch
     @endif
 

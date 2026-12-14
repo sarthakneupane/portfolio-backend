@@ -30,10 +30,19 @@ class SiteController extends Controller
         $creative = CreativeItem::query()->ordered()->get();
         $photos = TravelPhoto::query()->with('gallery')->ordered()->get();
 
+        // Images are edited under Page content; image 1 falls back to the legacy "second portrait" setting.
+        $homeImageIds = [
+            $settings['copy.aboutIntro.image1_media_id'] ?? $settings['site.portrait2_media_id'] ?? null,
+            $settings['copy.aboutIntro.image2_media_id'] ?? null,
+            $settings['copy.aboutIntro.image3_media_id'] ?? null,
+        ];
+        $aboutImageId = $settings['copy.aboutFull.image_media_id'] ?? null;
+
         $lookup->preload([
             $settings['site.cv_media_id'] ?? null,
             $settings['site.portrait_media_id'] ?? null,
-            $settings['site.portrait2_media_id'] ?? null,
+            ...$homeImageIds,
+            $aboutImageId,
             ...$creative->pluck('media_id'),
             ...$photos->pluck('media_id'),
             ...$photos->flatMap(fn (TravelPhoto $p) => $p->gallery->pluck('media_id')),
@@ -53,7 +62,8 @@ class SiteController extends Controller
                 'location' => (string) ($settings['site.location'] ?? ''),
                 'cvPath' => $cv?->url(),
                 'portrait' => ImageRef::make($lookup->get($settings['site.portrait_media_id'] ?? null), "Portrait of {$name}"),
-                'portrait2' => ImageRef::make($lookup->get($settings['site.portrait2_media_id'] ?? null), "Portrait of {$name}"),
+                'homeImages' => array_map(fn ($id) => ImageRef::make($lookup->get($id), "Portrait of {$name}"), $homeImageIds),
+                'aboutImage' => ImageRef::make($lookup->get($aboutImageId), "Portrait of {$name}"),
                 'socials' => SocialLink::query()->ordered()->get()->map(fn (SocialLink $s) => ['label' => $s->label, 'url' => $s->url])->all(),
             ],
             'navLinks' => NavLink::query()->visible()->ordered()->get()->map(fn (NavLink $l) => ['label' => $l->label, 'href' => $l->href])->all(),

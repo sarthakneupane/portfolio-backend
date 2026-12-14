@@ -42,13 +42,13 @@
                 @error('blocks')
                     <p class="mb-3 text-xs text-red-600">{{ $message }}</p>
                 @enderror
-                <x-island name="block-editor" :props="$editorProps" />
+                <x-admin.block-editor name="blocks" :blocks="$editorProps['value']" :previews="$editorProps['previews']" :errors="$editorProps['errors']" />
             </section>
         </div>
 
         <aside class="space-y-6">
             <section class="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                @include('admin.partials.field', ['field' => $field('status', 'Status', 'select', ['options' => ['draft' => 'Draft (shown with a Draft tag)', 'published' => 'Published', 'hidden' => 'Hidden']]), 'value' => $article->status?->value, 'previews' => []])
+                @include('admin.partials.field', ['field' => $field('status', 'Status', 'select', ['options' => ['draft' => 'Draft (not shown on the site)', 'published' => 'Published', 'hidden' => 'Hidden (not shown on the site)']]), 'value' => $article->status?->value, 'previews' => []])
                 <div class="space-y-1.5">
                     <label for="field-published_at" class="block text-sm font-medium text-slate-700">Publication date</label>
                     <input id="field-published_at" type="datetime-local" name="published_at" class="input" value="{{ old('published_at', $article->published_at?->format('Y-m-d\TH:i')) }}">

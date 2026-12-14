@@ -52,9 +52,7 @@ class PortfolioSeeder extends Seeder
             'site.email' => $site['email'],
             'site.location' => $site['location'],
             'site.cv_media_id' => null,
-            'site.portrait_media_id' => null,
-            'site.portrait2_media_id' => null,
-            'education' => $data['education'],
+            'site.portrait_media_id' => null,            'education' => $data['education'],
             'marquee_items' => $data['marqueeItems'],
             'collab_areas' => $data['collabAreas'],
         ];

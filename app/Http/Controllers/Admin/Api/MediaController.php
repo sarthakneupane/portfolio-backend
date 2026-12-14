@@ -18,11 +18,7 @@ class MediaController extends Controller
     public function index(Request $request): AnonymousResourceCollection
     {
         $media = Media::query()
-            ->when($request->string('search')->trim()->value(), fn ($q, $term) => $q->where(fn ($w) => $w
-                ->where('original_name', 'like', "%{$term}%")->orWhere('alt', 'like', "%{$term}%")))
-            ->when($request->input('type') === 'image', fn ($q) => $q->where('mime_type', 'like', 'image/%'))
-            ->latest()
-            ->orderByDesc('id')
+            ->library($request->string('search')->trim()->value(), $request->input('type'))
             ->paginate(24);
 
         return MediaResource::collection($media);

@@ -40,7 +40,9 @@
     <meta name="robots" content="noindex, nofollow">
     <title>{{ $title }} · Portfolio admin</title>
     <x-admin.head-assets />
-    @vite(['resources/css/app.css', 'resources/js/islands.jsx'])
+    @vite(['resources/css/app.css'])
+    <script src="{{ asset('js/media-picker.js') }}" defer></script>
+    <script src="{{ asset('js/admin-forms.js') }}" defer></script>
 </head>
 <body class="min-h-screen bg-ad-bg font-sans text-ad-text antialiased">
     <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-ad-line bg-ad-sidebar lg:flex">
@@ -125,15 +127,11 @@
         </header>
 
         <main class="w-full flex-1 px-4 py-7 sm:px-7">
-            @if (session('status'))
-                <div class="mb-6 rounded-sm border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300" role="status">{{ session('status') }}</div>
-            @endif
-            @if ($errors->any())
-                <div class="mb-6 rounded-sm border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300" role="alert">Please fix the highlighted fields.</div>
-            @endif
             {{ $slot }}
         </main>
     </div>
+
+    <x-admin.toasts />
 
     <script>
         (function () {
@@ -164,5 +162,15 @@
             document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
         })();
     </script>
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title" class="m-auto w-[min(26rem,92vw)] rounded-xl border border-ad-line bg-ad-card p-0 text-ad-text shadow-xl backdrop:bg-black/50">
+        <div class="space-y-2 px-6 pt-6">
+            <h2 id="confirm-title" class="text-lg font-semibold tracking-tight">Are you sure?</h2>
+            <p id="confirm-message" class="text-sm text-ad-muted"></p>
+        </div>
+        <div class="flex justify-end gap-3 px-6 py-5">
+            <button type="button" data-confirm-cancel class="btn-secondary">Cancel</button>
+            <button type="button" data-confirm-accept class="btn-danger">Delete</button>
+        </div>
+    </dialog>
 </body>
 </html>

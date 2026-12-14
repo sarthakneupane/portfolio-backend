@@ -29,6 +29,7 @@ class ArticleController extends Controller
             'id' => $a->id,
             'label' => $a->title,
             'sublabel' => ucfirst($a->status->value).' · '.$a->category,
+            'status' => $a->status->value,
             'editUrl' => route("admin.{$type->segment()}.edit", $a),
             'deleteUrl' => route("admin.{$type->segment()}.destroy", $a),
         ])->all();
@@ -124,8 +125,8 @@ class ArticleController extends Controller
             'editorProps' => [
                 'name' => 'blocks',
                 'value' => $blocks,
-                'previews' => (object) $media->map(fn (Media $m) => (new MediaResource($m))->resolve())->all(),
-                'errors' => (object) $errors,
+                'previews' => $media->map(fn (Media $m) => (new MediaResource($m))->resolve())->all(),
+                'errors' => $errors,
             ],
         ]);
     }

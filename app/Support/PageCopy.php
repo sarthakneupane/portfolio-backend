@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use Illuminate\Validation\Rule;
+
 /**
  * Registry of the public site's editable page copy.
  *
@@ -15,6 +17,9 @@ final class PageCopy
     public const TEXTAREA = 'textarea';
 
     public const PARAGRAPHS = 'paragraphs';
+
+    /** Stored as a media id; keys end in "_media_id" so MediaUsage sees where a file is used. */
+    public const MEDIA = 'media';
 
     /**
      * @return array<string, array{label: string, fields: array<string, array{label: string, type: string, max: int, default: string|list<string>}>}>
@@ -41,6 +46,9 @@ final class PageCopy
                     'I enjoy solving practical problems, learning new technologies, visiting new places, and turning ideas into tangible projects.',
                 ]),
                 'linkLabel' => self::text('Link text', 'MORE ABOUT ME ↗'),
+                'image1_media_id' => self::media('Image 1 (top)'),
+                'image2_media_id' => self::media('Image 2 (middle)'),
+                'image3_media_id' => self::media('Image 3 (bottom)'),
             ]],
             'aboutFull' => ['label' => 'About page — story', 'fields' => [
                 'lead' => self::area('Lead sentence', "I'm Sarthak Neupane, an IT student and multidisciplinary creator based in Biratnagar, Nepal."),
@@ -49,6 +57,7 @@ final class PageCopy
                     'That background shapes how I build: I care about how a product looks and feels as much as how it works.',
                 ]),
                 'cvLabel' => self::text('CV link text', 'DOWNLOAD CV ↗'),
+                'image_media_id' => self::media('Image (falls back to the site portrait)'),
             ]],
             'services' => self::heading('Section — services', 'WHAT I DO', 'Three ways I work.'),
             'projects' => self::heading('Section — projects', 'SELECTED WORK', "Things I've built."),
@@ -146,7 +155,7 @@ final class PageCopy
     }
 
     /**
-     * @return array<string, list<string>>
+     * @return array<string, list<mixed>>
      */
     public static function rules(): array
     {
@@ -154,7 +163,9 @@ final class PageCopy
 
         foreach (self::sections() as $section => $definition) {
             foreach ($definition['fields'] as $field => $spec) {
-                $rules["copy.{$section}.{$field}"] = ['nullable', 'string', 'max:'.$spec['max']];
+                $rules["copy.{$section}.{$field}"] = $spec['type'] === self::MEDIA
+                    ? ['nullable', 'integer', Rule::exists('media', 'id')->whereNull('deleted_at')]
+                    : ['nullable', 'string', 'max:'.$spec['max']];
             }
         }
 
@@ -175,6 +186,7 @@ final class PageCopy
 
                 $settings[self::settingKey($section, $field)] = match (true) {
                     $raw === '' => null,
+                    $spec['type'] === self::MEDIA => (int) $raw,
                     $spec['type'] === self::PARAGRAPHS => array_values(array_filter(array_map('trim', preg_split('/\R{2,}/', $raw) ?: []))),
                     default => $raw,
                 };
@@ -193,10 +205,11 @@ final class PageCopy
         $copy = [];
 
         foreach (self::sections() as $section => $definition) {
-            foreach (array_keys($definition['fields']) as $field) {
+            foreach ($definition['fields'] as $field => $spec) {
                 $value = $settings[self::settingKey($section, $field)] ?? null;
 
-                if ($value === null || $value === '' || $value === []) {
+                // Media ids are resolved to image URLs by SiteController, not exposed as copy.
+                if ($spec['type'] === self::MEDIA || $value === null || $value === '' || $value === []) {
                     continue;
                 }
 
@@ -240,6 +253,14 @@ final class PageCopy
     private static function area(string $label, string $default, int $max = 1000): array
     {
         return ['label' => $label, 'type' => self::TEXTAREA, 'max' => $max, 'default' => $default];
+    }
+
+    /**
+     * @return array{label: string, type: string, max: int, default: string}
+     */
+    private static function media(string $label): array
+    {
+        return ['label' => $label, 'type' => self::MEDIA, 'max' => 0, 'default' => ''];
     }
 
     /**

@@ -18,6 +18,8 @@ return [
         // Ascending widths; a variant is skipped once the original is no wider than the previous one.
         'variants' => ['thumb' => 400, 'md' => 1024, 'lg' => 1920],
         'webp_quality' => 82,
+        // Originals wider or taller than this are scaled down on upload.
+        'max_edge' => (int) env('MEDIA_MAX_EDGE', 2560),
     ],
 
 ];

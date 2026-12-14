@@ -4,6 +4,7 @@ namespace App\Services\Media;
 
 use App\Exceptions\MediaInUseException;
 use App\Models\Media;
+use App\Support\UploadLimit;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -13,6 +14,9 @@ use Symfony\Component\Mime\MimeTypes;
 class MediaStore
 {
     private const RASTER = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
+
+    /** Formats that are safe to resize and re-encode (animated GIF and AVIF are stored untouched). */
+    private const RESIZABLE = ['image/jpeg', 'image/png', 'image/webp'];
 
     public function __construct(
         private readonly ImageManager $images,
@@ -38,14 +42,27 @@ class MediaStore
         $width = $height = null;
 
         if (in_array($mime, self::RASTER, true)) {
+            $this->allowMemoryForDecoding();
+
             $image = $this->images->read($binary); // auto-orients from EXIF
+            $maxEdge = (int) config('portfolio.media.max_edge');
+            $resized = false;
+
+            // Heavy originals (phone and camera photos) are scaled down so storage and page weight stay sane.
+            if (in_array($mime, self::RESIZABLE, true) && max($image->width(), $image->height()) > $maxEdge) {
+                $image->scaleDown(width: $maxEdge, height: $maxEdge);
+                $resized = true;
+            }
+
             $width = $image->width();
             $height = $image->height();
 
             // Re-encode JPEG/WebP so EXIF (including GPS) is not published.
             if ($mime === 'image/jpeg') {
                 $binary = (string) $image->toJpeg(quality: 90);
-            } elseif ($mime === 'image/webp' && $this->webpHasMetadata($binary)) {
+            } elseif ($mime === 'image/png' && $resized) {
+                $binary = (string) $image->toPng();
+            } elseif ($mime === 'image/webp' && ($resized || $this->webpHasMetadata($binary))) {
                 // Metadata-free WebP (e.g. already compressed in the browser) is kept untouched.
                 $binary = (string) $image->toWebp(quality: 90);
             }
@@ -82,6 +99,17 @@ class MediaStore
         }
 
         $media->delete();
+    }
+
+    /**
+     * Decoding a large photo takes far more memory than its file size (a 48 MP image needs ~200 MB),
+     * so lift a low memory_limit while the image is processed.
+     */
+    private function allowMemoryForDecoding(): void
+    {
+        if (UploadLimit::toBytes((string) ini_get('memory_limit')) < 512 * 1048576) {
+            ini_set('memory_limit', '512M');
+        }
     }
 
     /**

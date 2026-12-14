@@ -28,13 +28,12 @@ class SiteSettingsController extends Controller
         'collab_areas' => 'collab_areas',
         'cv_media_id' => 'site.cv_media_id',
         'portrait_media_id' => 'site.portrait_media_id',
-        'portrait2_media_id' => 'site.portrait2_media_id',
     ];
 
     public function edit(): View
     {
         $values = collect(self::FIELDS)->map(fn (string $key) => SiteSetting::read($key))->all();
-        $mediaFields = ['cv_media_id', 'portrait_media_id', 'portrait2_media_id'];
+        $mediaFields = ['cv_media_id', 'portrait_media_id'];
         $media = Media::query()->whereIn('id', array_filter(array_map(fn ($f) => (int) old($f, $values[$f]), $mediaFields)))->get()->keyBy('id');
 
         return view('admin.settings', [
@@ -64,7 +63,6 @@ class SiteSettingsController extends Controller
             'collab_areas.*' => ['string', 'max:120'],
             'cv_media_id' => $mediaRule,
             'portrait_media_id' => $mediaRule,
-            'portrait2_media_id' => $mediaRule,
         ]);
 
         DB::transaction(function () use ($data) {

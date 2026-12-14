@@ -4,7 +4,9 @@ namespace App\Models;
 
 use Database\Factories\MediaFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -37,6 +39,22 @@ class Media extends Model
             'width' => 'integer',
             'height' => 'integer',
         ];
+    }
+
+    /**
+     * Library listing: optional name/alt search, optional images-only filter, newest first.
+     *
+     * @param  Builder<Media>  $query
+     */
+    #[Scope]
+    protected function library(Builder $query, ?string $search = null, ?string $type = null): void
+    {
+        $query
+            ->when($search, fn (Builder $q, string $term) => $q->where(fn (Builder $w) => $w
+                ->where('original_name', 'like', "%{$term}%")->orWhere('alt', 'like', "%{$term}%")))
+            ->when($type === 'image', fn (Builder $q) => $q->where('mime_type', 'like', 'image/%'))
+            ->latest()
+            ->orderByDesc('id');
     }
 
     public function isImage(): bool

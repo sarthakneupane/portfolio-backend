@@ -38,7 +38,7 @@ class ArticleController extends Controller
     {
         return Article::query()
             ->where('type', $request->route('type'))
-            ->where('status', '!=', ArticleStatus::Hidden->value)
+            ->where('status', ArticleStatus::Published->value)
             ->with(['travelCategories', 'gallery']);
     }
 

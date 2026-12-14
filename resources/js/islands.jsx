@@ -1,4 +1,5 @@
-import { App as AntApp, ConfigProvider } from 'antd';
+import { App as AntApp, ConfigProvider, theme as antTheme } from 'antd';
+import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import BlockEditor from './islands/BlockEditor';
 import MediaGalleryPicker from './islands/MediaGalleryPicker';
@@ -17,13 +18,29 @@ const registry = {
     'tags-input': TagsInput,
 };
 
-const theme = {
-    token: {
-        colorPrimary: '#2563eb',
-        borderRadius: 8,
-        fontFamily: "'Instrument Sans', ui-sans-serif, system-ui, sans-serif",
-    },
-};
+function buildTheme(dark) {
+    return {
+        algorithm: dark ? antTheme.darkAlgorithm : antTheme.defaultAlgorithm,
+        token: {
+            colorPrimary: dark ? '#f97316' : '#c2410c',
+            colorBgContainer: dark ? '#16161a' : '#ffffff',
+            colorBgElevated: dark ? '#27272a' : '#ffffff',
+            colorBorder: dark ? '#27272a' : '#e4e4e7',
+            borderRadius: 8,
+            fontFamily: "'Geist', ui-sans-serif, system-ui, sans-serif",
+        },
+    };
+}
+
+function Themed({ children }) {
+    const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+    useEffect(() => {
+        const onChange = (event) => setDark(event.detail.dark);
+        window.addEventListener('admin-theme-change', onChange);
+        return () => window.removeEventListener('admin-theme-change', onChange);
+    }, []);
+    return <ConfigProvider theme={buildTheme(dark)}>{children}</ConfigProvider>;
+}
 
 export function registerIslands(components) {
     Object.assign(registry, components);
@@ -37,11 +54,11 @@ function mount() {
         element.dataset.mounted = '1';
         const props = JSON.parse(element.dataset.props || '{}');
         createRoot(element).render(
-            <ConfigProvider theme={theme}>
+            <Themed>
                 <AntApp>
                     <Component {...props} />
                 </AntApp>
-            </ConfigProvider>,
+            </Themed>,
         );
     });
 }

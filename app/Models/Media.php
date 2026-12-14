@@ -46,7 +46,8 @@ class Media extends Model
 
     /**
      * Public URL of the original, or of a WebP variant. A missing variant (small
-     * originals skip the larger sizes) falls back to the largest one available.
+     * originals skip the larger sizes) falls back to the widest one available;
+     * JSON columns may reorder keys, so the fallback is chosen by width, not position.
      */
     public function url(?string $variant = null): string
     {
@@ -54,7 +55,7 @@ class Media extends Model
         $variants = $this->variants ?? [];
 
         if ($variant !== null && $variants !== []) {
-            $path = $variants[$variant]['path'] ?? end($variants)['path'];
+            $path = $variants[$variant]['path'] ?? collect($variants)->sortByDesc('width')->first()['path'];
         }
 
         return Storage::disk($this->disk)->url($path);

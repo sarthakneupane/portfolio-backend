@@ -3,22 +3,133 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Admin design tokens — light is the :root default, dark overrides under .dark */
+:root {
+    --ad-bg: #fafafa;
+    --ad-sidebar: #f4f4f5;
+    --ad-card: #ffffff;
+    --ad-field: #fafafa;
+    --ad-control: #ffffff;
+    --ad-hover: #efefef;
+    --ad-menu: #ffffff;
+    --ad-menu-hover: #efefef;
+    --ad-line: #e4e4e7;
+    --ad-text: #18181b;
+    --ad-muted: #52525b;
+    --ad-active: #f4f4f5;
+    --ad-active-text: #18181b;
+    --ad-primary: #c2410c;
+    --ad-on-primary: #ffffff;
+    --ad-logo: #c2410c;
+    --ad-on-logo: #ffffff;
+    --ad-brand: #ea580c;
+    --ad-error: #ba1a1a;
+    --ad-error-bg: #ffdad6;
+    color-scheme: light;
+}
+
+.dark {
+    --ad-bg: #0f0f12;
+    --ad-sidebar: #16161a;
+    --ad-card: #16161a;
+    --ad-field: #09090b;
+    --ad-control: #1c1c21;
+    --ad-hover: #1c1c21;
+    --ad-menu: #27272a;
+    --ad-menu-hover: #323238;
+    --ad-line: #27272a;
+    --ad-text: #f4f4f5;
+    --ad-muted: #a1a1aa;
+    --ad-active: #27272a;
+    --ad-active-text: #fafafa;
+    --ad-primary: #f97316;
+    --ad-on-primary: #18181b;
+    --ad-logo: #ea580c;
+    --ad-on-logo: #212121;
+    --ad-brand: #ea580c;
+    --ad-error: #f87171;
+    --ad-error-bg: #7f1d1d;
+    color-scheme: dark;
+
+    /* Invert the slate scale so pages not yet redesigned follow the dark theme */
+    --color-slate-50: #0f0f12;
+    --color-slate-100: #1c1c21;
+    --color-slate-200: #27272a;
+    --color-slate-300: #3f3f46;
+    --color-slate-400: #71717a;
+    --color-slate-500: #a1a1aa;
+    --color-slate-600: #a1a1aa;
+    --color-slate-700: #d4d4d8;
+    --color-slate-800: #e4e4e7;
+    --color-slate-900: #f4f4f5;
+}
+
+.dark .bg-white {
+    background-color: var(--ad-card);
+}
+
+@theme inline {
+    --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-headline: 'Space Grotesk', sans-serif;
+    --font-mono: 'Space Mono', ui-monospace, monospace;
+
+    --color-ad-bg: var(--ad-bg);
+    --color-ad-sidebar: var(--ad-sidebar);
+    --color-ad-card: var(--ad-card);
+    --color-ad-field: var(--ad-field);
+    --color-ad-control: var(--ad-control);
+    --color-ad-hover: var(--ad-hover);
+    --color-ad-menu: var(--ad-menu);
+    --color-ad-menu-hover: var(--ad-menu-hover);
+    --color-ad-line: var(--ad-line);
+    --color-ad-text: var(--ad-text);
+    --color-ad-muted: var(--ad-muted);
+    --color-ad-active: var(--ad-active);
+    --color-ad-active-text: var(--ad-active-text);
+    --color-ad-primary: var(--ad-primary);
+    --color-ad-on-primary: var(--ad-on-primary);
+    --color-ad-logo: var(--ad-logo);
+    --color-ad-on-logo: var(--ad-on-logo);
+    --color-ad-brand: var(--ad-brand);
+    --color-ad-error: var(--ad-error);
+    --color-ad-error-bg: var(--ad-error-bg);
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+.material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    font-variation-settings: 'FILL' 0;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 @layer components {
     .btn-primary {
-        @apply inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700;
+        @apply inline-flex items-center justify-center gap-2 rounded-[8px] bg-ad-primary px-4 py-2 text-sm font-medium text-ad-on-primary transition-colors hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ad-brand focus-visible:outline-none;
     }
     .btn-secondary {
-        @apply inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50;
+        @apply inline-flex items-center gap-2 rounded-[8px] border border-ad-line bg-ad-control px-4 py-2 text-sm font-medium text-ad-text transition-colors hover:bg-ad-hover;
     }
     .btn-danger {
-        @apply inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-red-700;
+        @apply inline-flex items-center gap-2 rounded-[8px] bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-red-700;
     }
     .input {
-        @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none;
+        @apply block w-full rounded-[8px] border border-ad-line bg-ad-field px-3 py-2 text-sm text-ad-text focus:border-ad-brand focus:ring-1 focus:ring-ad-brand focus:outline-none;
     }
 }

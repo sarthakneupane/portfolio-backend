@@ -7,5 +7,5 @@
         <a href="{{ route("admin.{$type->segment()}.create") }}" class="btn-primary">New {{ $type === \App\Enums\ArticleType::Travel ? 'story' : 'note' }}</a>
     </div>
 
-    <x-island name="sortable-list" :props="['resource' => 'articles', 'items' => $items]" />
+    <x-admin.sortable-list :resource="'articles'" :items="$items" />
 </x-admin.layout>

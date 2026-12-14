@@ -7,5 +7,5 @@
         <a href="{{ route('admin.resources.create', $definition::key()) }}" class="btn-primary">Add {{ strtolower($definition::singular()) }}</a>
     </div>
 
-    <x-island name="sortable-list" :props="['resource' => $definition::table(), 'items' => $items]" />
+    <x-admin.sortable-list :resource="$definition::table()" :items="$items" />
 </x-admin.layout>

@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\Api\ReorderController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\PageContentController;
 use App\Http\Controllers\Admin\ResourceController;
 use App\Http\Controllers\Admin\SiteSettingsController;
@@ -47,6 +48,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
                     Route::delete('{article}', 'destroy')->name('destroy')->defaults('type', $articleType->value);
                 });
         }
+
+        Route::get('messages', [MessageController::class, 'index'])->name('messages.index');
+        Route::get('messages/{message}', [MessageController::class, 'show'])->name('messages.show')->whereNumber('message');
+        Route::patch('messages/{message}/read', [MessageController::class, 'toggleRead'])->name('messages.read')->whereNumber('message');
+        Route::delete('messages/{message}', [MessageController::class, 'destroy'])->name('messages.destroy')->whereNumber('message');
 
         Route::get('settings', [SiteSettingsController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [SiteSettingsController::class, 'update'])->name('settings.update');

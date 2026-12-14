@@ -69,6 +69,16 @@ it('builds frontend image refs with placeholders', function () {
         ->and(ImageRef::make($media, 'EZ-Bus', 'md'))->toBe(['src' => $media->url('md'), 'alt' => 'EZ-Bus']);
 });
 
+it('falls back to the widest variant, whatever order the database returns the keys in', function () {
+    $media = Media::factory()->create(['variants' => [
+        'md' => ['path' => 'media/x-md.webp', 'width' => 1008, 'height' => 1024],
+        'thumb' => ['path' => 'media/x-thumb.webp', 'width' => 400, 'height' => 406],
+    ]]);
+
+    expect($media->url('lg'))->toBe(Storage::disk('public')->url('media/x-md.webp'))
+        ->and($media->url('thumb'))->toBe(Storage::disk('public')->url('media/x-thumb.webp'));
+});
+
 it('finds every usage and refuses to delete media in use', function () {
     $cover = Media::factory()->create();
     $inline = Media::factory()->create();

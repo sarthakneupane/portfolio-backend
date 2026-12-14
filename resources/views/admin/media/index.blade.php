@@ -72,7 +72,7 @@
                     <dt class="text-slate-500">Type</dt>
                     <dd>{{ $selected->mime_type }}</dd>
                     <dt class="text-slate-500">Size</dt>
-                    <dd>{{ \Illuminate\Support\Number::fileSize($selected->size_bytes, 1) }}</dd>
+                    <dd>{{ $selected->humanSize() }}</dd>
                     @if ($selected->width)
                         <dt class="text-slate-500">Dimensions</dt>
                         <dd>{{ $selected->width }} × {{ $selected->height }}px</dd>

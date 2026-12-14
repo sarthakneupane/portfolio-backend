@@ -131,3 +131,10 @@ it('tells the upload script the server file-size limit', function () {
         ->and(UploadLimit::toBytes('-1'))->toBe(PHP_INT_MAX)
         ->and(UploadLimit::bytes())->toBeLessThanOrEqual(config('portfolio.media.max_upload_kb') * 1024);
 });
+
+it('formats file sizes without the intl extension', function () {
+    expect((new Media(['size_bytes' => 0]))->humanSize())->toBe('0 B')
+        ->and((new Media(['size_bytes' => 512]))->humanSize())->toBe('512 B')
+        ->and((new Media(['size_bytes' => 1536]))->humanSize())->toBe('1.5 KB')
+        ->and((new Media(['size_bytes' => 2 * 1024 * 1024]))->humanSize())->toBe('2 MB');
+});

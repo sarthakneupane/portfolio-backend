@@ -67,6 +67,17 @@ class Media extends Model
      * originals skip the larger sizes) falls back to the widest one available;
      * JSON columns may reorder keys, so the fallback is chosen by width, not position.
      */
+    /** Human readable size (B, KB, MB, GB). Avoids Number::fileSize, which needs the intl extension. */
+    public function humanSize(int $precision = 1): string
+    {
+        $bytes = max(0, (int) $this->size_bytes);
+        $units = ['B', 'KB', 'MB', 'GB'];
+        $power = $bytes > 0 ? min((int) floor(log($bytes, 1024)), count($units) - 1) : 0;
+        $value = $bytes / (1024 ** $power);
+
+        return ($power === 0 ? (string) $bytes : rtrim(rtrim(number_format($value, $precision, '.', ''), '0'), '.')).' '.$units[$power];
+    }
+
     public function url(?string $variant = null): string
     {
         $path = $this->path;

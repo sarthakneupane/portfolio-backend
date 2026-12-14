@@ -138,3 +138,12 @@ it('formats file sizes without the intl extension', function () {
         ->and((new Media(['size_bytes' => 1536]))->humanSize())->toBe('1.5 KB')
         ->and((new Media(['size_bytes' => 2 * 1024 * 1024]))->humanSize())->toBe('2 MB');
 });
+
+it('serves media files through Laravel when the storage link is missing', function () {
+    Storage::fake('public');
+    Storage::disk('public')->put('media/2026/12/a-thumb.webp', 'binary');
+
+    $this->get('/storage/media/2026/12/a-thumb.webp')->assertOk();
+    $this->get('/storage/media/2026/12/missing.webp')->assertNotFound();
+    $this->get('/storage/../.env')->assertNotFound();
+});

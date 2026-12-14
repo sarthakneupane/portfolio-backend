@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Off: the default signed-URL route would answer 403 on /storage/... and shadow public media files.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

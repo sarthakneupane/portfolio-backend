@@ -13,8 +13,18 @@ use App\Http\Controllers\Admin\PageContentController;
 use App\Http\Controllers\Admin\ResourceController;
 use App\Http\Controllers\Admin\SiteSettingsController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::redirect('/', '/admin');
+
+// Fallback for /storage/... when the web server has no `public/storage` link (it serves real files itself otherwise).
+Route::get('storage/{path}', function (string $path) {
+    $disk = Storage::disk((string) config('portfolio.media.disk'));
+
+    abort_if(str_contains($path, '..') || ! $disk->exists($path), 404);
+
+    return $disk->response($path, null, ['Cache-Control' => 'public, max-age=31536000, immutable']);
+})->where('path', '.*')->name('storage.fallback');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {
